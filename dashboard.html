@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Statistik PMD - Kec. Sirampog</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 font-sans antialiased text-gray-800">
+
+    <!-- Header / Navbar -->
+    <header class="bg-emerald-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-2 md:mb-0">
+                <div class="bg-white text-emerald-700 p-2.5 rounded-lg font-bold text-xl">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold">Seksi PMD Kecamatan Sirampog</h1>
+                    <p class="text-xs text-emerald-200">Kabupaten Brebes, Jawa Tengah • Dashboard Monitoring Desa</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-3">
+                <span id="statusBadge" class="bg-emerald-800 text-emerald-100 text-xs px-3 py-1.5 rounded-full font-medium">
+                    <i class="fa-solid fa-circle text-yellow-400 text-[8px] mr-1"></i> Memuat data...
+                </span>
+                <a href="admin.html" class="bg-white text-emerald-700 text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-emerald-50 transition">
+                    <i class="fa-solid fa-lock mr-1"></i> Admin
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 py-8 space-y-6">
+
+        <!-- Filter & Kontrol Desa -->
+        <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <h2 class="text-lg font-bold text-gray-800">Pilih Wilayah Desa Binaan</h2>
+                <p class="text-sm text-gray-500">Pilih salah satu desa untuk melihat detail APBDesa, SDGs, Stunting, dan Kependudukan.</p>
+            </div>
+            <div>
+                <select id="desaSelect" onchange="updateDashboard()" disabled class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-emerald-500 focus:border-emerald-500 block p-2.5 min-w-[240px] font-medium disabled:opacity-50">
+                    <option>Memuat data...</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Ringkasan Statistik Cards Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                <div class="bg-blue-100 text-blue-600 p-4 rounded-xl text-xl">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 uppercase font-semibold">Total Penduduk</p>
+                    <h3 class="text-2xl font-bold text-gray-800" id="cardPenduduk">-</h3>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                <div class="bg-amber-100 text-amber-600 p-4 rounded-xl text-xl">
+                    <i class="fa-solid fa-child-reaching"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 uppercase font-semibold">Kasus Stunting</p>
+                    <h3 class="text-2xl font-bold text-gray-800" id="cardStunting">-</h3>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                <div class="bg-rose-100 text-rose-600 p-4 rounded-xl text-xl">
+                    <i class="fa-solid fa-school-circle-exclamation"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 uppercase font-semibold">Anak Tidak Sekolah</p>
+                    <h3 class="text-2xl font-bold text-gray-800" id="cardATS">-</h3>
+                </div>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 flex items-center space-x-4">
+                <div class="bg-emerald-100 text-emerald-600 p-4 rounded-xl text-xl">
+                    <i class="fa-solid fa-hospital-user"></i>
+                </div>
+                <div>
+                    <p class="text-xs text-gray-500 uppercase font-semibold">Total Posyandu</p>
+                    <h3 class="text-2xl font-bold text-gray-800" id="cardPosyandu">-</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Grafik & Analisis Mendalam -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Grafik Rincian APBDesa per Bidang -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-md font-bold text-gray-800 mb-1"><i class="fa-solid fa-wallet text-emerald-600 mr-2"></i>Alokasi APBDesa Berdasarkan Bidang</h3>
+                <p class="text-xs text-gray-500 mb-4">Dalam Juta Rupiah (Juta Rp)</p>
+                <div class="relative h-72">
+                    <canvas id="apbdesChart"></canvas>
+                </div>
+            </div>
+            <!-- Grafik Capaian Kategori SDGs Desa -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                <h3 class="text-md font-bold text-gray-800 mb-1"><i class="fa-solid fa-bullseye text-emerald-600 mr-2"></i>Capaian Kategori SDGs Desa</h3>
+                <p class="text-xs text-gray-500 mb-4">Skor Indeks Kepuasan/Pencapaian (Skala 0-100)</p>
+                <div class="relative h-72">
+                    <canvas id="sdgsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Informasi Khusus Desa Terpilih -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Kependudukan & Perangkat -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 space-y-4">
+                <h3 class="text-md font-bold text-gray-800 border-b pb-2"><i class="fa-solid fa-id-card text-emerald-600 mr-2"></i>Demografi & Aparatur</h3>
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between py-1 border-b border-gray-50">
+                        <span class="text-gray-500">Penduduk Laki-laki</span>
+                        <span class="font-semibold text-gray-800" id="infoL">-</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-gray-50">
+                        <span class="text-gray-500">Penduduk Perempuan</span>
+                        <span class="font-semibold text-gray-800" id="infoP">-</span>
+                    </div>
+                    <div class="flex justify-between py-1 border-b border-gray-50">
+                        <span class="text-gray-500">Jumlah Perangkat Desa</span>
+                        <span class="font-semibold text-emerald-700" id="infoPerangkat">-</span>
+                    </div>
+                    <div class="flex justify-between py-1">
+                        <span class="text-gray-500">Status Perkembangan</span>
+                        <span class="bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded text-xs font-bold" id="infoStatus">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rincian APBDesa Text -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-100 space-y-4 lg:col-span-2">
+                <h3 class="text-md font-bold text-gray-800 border-b pb-2"><i class="fa-solid fa-file-invoice-dollar text-emerald-600 mr-2"></i>Rincian Nominal APBDesa Per Bidang</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm" id="rincianApbdesContainer">
+                    <!-- Diisi lewat JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabel Rekapitulasi Seluruh Desa di Kecamatan -->
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+            <div class="p-5 border-b border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-3">
+                <h3 class="text-md font-bold text-gray-800"><i class="fa-solid fa-table text-emerald-600 mr-2"></i>Rekapitulasi Data PMD Seluruh Desa Kec. Sirampog</h3>
+                <span id="totalDesaBadge" class="text-xs bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-lg font-medium">Total - Desa Binaan</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm text-gray-600">
+                    <thead class="bg-gray-50 text-gray-700 uppercase font-semibold">
+                        <tr>
+                            <th class="p-3.5">Desa</th>
+                            <th class="p-3.5">L / P</th>
+                            <th class="p-3.5">Perangkat</th>
+                            <th class="p-3.5">Posyandu</th>
+                            <th class="p-3.5">Stunting</th>
+                            <th class="p-3.5">ATS</th>
+                            <th class="p-3.5">Total APBDesa</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100" id="tabelRekapDesa">
+                        <tr><td colspan="7" class="p-4 text-center text-gray-400">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 mt-12 py-6 text-center text-xs text-gray-500">
+        <p>&copy; 2026 Seksi Pemberdayaan Masyarakat Desa (PMD) Kecamatan Sirampog, Kab. Brebes. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Script Pengolahan Data & Grafik -->
+    <script>
+        // ==========================================================
+        // GANTI URL DI BAWAH DENGAN URL WEB APP GOOGLE APPS SCRIPT ANDA
+        // ==========================================================
+        const API_URL = 'https://script.google.com/macros/s/AKfycbyMSrnEHSY5eU2UpxacF6_Z-x1X9JANVX9VtH9YhDsScuFSwZzbAWVammrACfTToParzw/exec';
+
+        let dataDesaSirampog = {};
+        let apbdesChart, sdgsChart;
+        const selectEl = document.getElementById('desaSelect');
+
+        // -------------------- Ambil data dari Google Sheet --------------------
+        async function fetchData() {
+            try {
+                setStatusBadge('loading', 'Memuat data...');
+                const res = await fetch(API_URL + '?action=read');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                
+                const rows = await res.json();
+                
+                if (!Array.isArray(rows)) {
+                    throw new Error(rows.error || 'Format data dari server tidak valid');
+                }
+
+                dataDesaSirampog = buildDataObject(rows);
+                populateDropdown();
+                renderTabelRekap();
+                updateDashboard();
+                setStatusBadge('ok', 'Data Real-Time dari Google Sheets');
+            } catch (err) {
+                console.error(err);
+                setStatusBadge('error', 'Gagal memuat data');
+                document.getElementById('tabelRekapDesa').innerHTML =
+                    `<tr><td colspan="7" class="p-4 text-center text-rose-500">
+                        Gagal memuat data: ${err.message}. Cek URL API & izin deployment.
+                    </td></tr>`;
+            }
+        }
+
+        // Ubah array of rows menjadi object dengan key desa + "Semua Desa" (agregat)
+        function buildDataObject(rows) {
+            const result = {};
+            rows.forEach(r => {
+                // Ambil nama desa, jika kosong gunakan "Tanpa Nama"
+                const nama = r.desa ? String(r.desa) : "Tanpa Nama";
+                
+                result[nama] = {
+                    status: r.status || '-',
+                    pendudukL: Number(r.pendudukL) || 0,
+                    pendudukP: Number(r.pendudukP) || 0,
+                    perangkatTotal: Number(r.perangkatTotal) || 0,
+                    posyanduTotal: Number(r.posyanduTotal) || 0,
+                    stuntingTotal: Number(r.stuntingTotal) || 0,
+                    atsTotal: Number(r.atsTotal) || 0,
+                    apbdesBidang: [
+                        Number(r.apb1) || 0, Number(r.apb2) || 0, Number(r.apb3) || 0,
+                        Number(r.apb4) || 0, Number(r.apb5) || 0
+                    ],
+                    sdgsSkor: [
+                        Number(r.sdgs1) || 0, Number(r.sdgs2) || 0, Number(r.sdgs3) || 0,
+                        Number(r.sdgs4) || 0, Number(r.sdgs5) || 0
+                    ]
+                };
+            });
+
+            // Agregat "Semua Desa"
+            const agg = {
+                status: 'Kecamatan (Akumulasi)',
+                pendudukL: 0, pendudukP: 0, perangkatTotal: 0,
+                posyanduTotal: 0, stuntingTotal: 0, atsTotal: 0,
+                apbdesBidang: [0,0,0,0,0],
+                sdgsSkor: [0,0,0,0,0]
+            };
+            
+            let n = 0;
+            Object.values(result).forEach(d => {
+                agg.pendudukL += d.pendudukL;
+                agg.pendudukP += d.pendudukP;
+                agg.perangkatTotal += d.perangkatTotal;
+                agg.posyanduTotal += d.posyanduTotal;
+                agg.stuntingTotal += d.stuntingTotal;
+                agg.atsTotal += d.atsTotal;
+                d.apbdesBidang.forEach((v, i) => agg.apbdesBidang[i] += v);
+                d.sdgsSkor.forEach((v, i) => agg.sdgsSkor[i] += v);
+                n++;
+            });
+            
+            if (n > 0) {
+                agg.sdgsSkor = agg.sdgsSkor.map(v => Math.round(v / n));
+            }
+            
+            const finalResult = { 'Semua Desa': agg };
+            Object.keys(result).forEach(k => finalResult[k] = result[k]);
+            return finalResult;
+        }
+
+        function populateDropdown() {
+            selectEl.innerHTML = '';
+            for (const desa in dataDesaSirampog) {
+                const opt = document.createElement('option');
+                opt.value = desa;
+                opt.textContent = desa === 'Semua Desa'
+                    ? '-- Semua Desa (Akumulasi Kecamatan) --'
+                    : 'Desa ' + desa;
+                selectEl.appendChild(opt);
+            }
+            selectEl.disabled = false;
+        }
+
+        function setStatusBadge(type, text) {
+            const el = document.getElementById('statusBadge');
+            const color = type === 'ok' ? 'text-green-400'
+                        : type === 'error' ? 'text-rose-400'
+                        : 'text-yellow-400';
+            el.innerHTML = `<i class="fa-solid fa-circle ${color} text-[8px] mr-1"></i> ${text}`;
+        }
+
+        // -------------------- Chart --------------------
+        function initCharts() {
+            apbdesChart = new Chart(document.getElementById('apbdesChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Pemerintahan', 'Pembangunan', 'Pembinaan', 'Pemberdayaan', 'Bencana/Darurat'],
+                    datasets: [{
+                        label: 'Anggaran (Juta Rp)',
+                        data: [0,0,0,0,0],
+                        backgroundColor: ['#3b82f6','#10b981','#f59e0b','#8b5cf6','#ef4444'],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            sdgsChart = new Chart(document.getElementById('sdgsChart').getContext('2d'), {
+                type: 'radar',
+                data: {
+                    labels: ['Desa Tanpa Kemiskinan','Desa Sehat & Sejahtera','Pendidikan Berkualitas','Lingkungan Layak','Kelembagaan Dinamis'],
+                    datasets: [{
+                        label: 'Skor Capaian SDGs',
+                        data: [0,0,0,0,0],
+                        backgroundColor: 'rgba(16,185,129,0.2)',
+                        borderColor: '#10b981',
+                        pointBackgroundColor: '#10b981',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    scales: { r: { suggestedMin: 50, suggestedMax: 100 } }
+                }
+            });
+        }
+
+        // -------------------- Update Dashboard --------------------
+        function updateDashboard() {
+            const d = dataDesaSirampog[selectEl.value];
+            if (!d) return;
+
+            const totalPend = d.pendudukL + d.pendudukP;
+            document.getElementById('cardPenduduk').textContent = totalPend.toLocaleString('id-ID') + ' Jiwa';
+            document.getElementById('cardStunting').textContent = d.stuntingTotal + ' Anak';
+            document.getElementById('cardATS').textContent = d.atsTotal + ' Anak';
+            document.getElementById('cardPosyandu').textContent = d.posyanduTotal + ' Unit';
+
+            document.getElementById('infoL').textContent = d.pendudukL.toLocaleString('id-ID') + ' Jiwa';
+            document.getElementById('infoP').textContent = d.pendudukP.toLocaleString('id-ID') + ' Jiwa';
+            document.getElementById('infoPerangkat').textContent = d.perangkatTotal + ' Orang';
+            document.getElementById('infoStatus').textContent = d.status;
+
+            const bidangNamas = [
+                '1. Penyelenggaraan Pemerintahan Desa',
+                '2. Pelaksanaan Pembangunan Desa',
+                '3. Pembinaan Kemasyarakatan Desa',
+                '4. Pemberdayaan Masyarakat Desa',
+                '5. Penanggulangan Bencana & Darurat'
+            ];
+            let html = '';
+            for (let i = 0; i < 5; i++) {
+                html += `
+                    <div class="bg-gray-50 p-2.5 rounded-lg border border-gray-100 flex justify-between items-center">
+                        <span class="text-gray-600 text-xs font-medium">${bidangNamas[i]}</span>
+                        <span class="font-bold text-emerald-700">Rp ${d.apbdesBidang[i].toLocaleString('id-ID')} Juta</span>
+                    </div>`;
+            }
+            document.getElementById('rincianApbdesContainer').innerHTML = html;
+
+            apbdesChart.data.datasets[0].data = d.apbdesBidang;
+            apbdesChart.update();
+            sdgsChart.data.datasets[0].data = d.sdgsSkor;
+            sdgsChart.update();
+        }
+
+        // -------------------- Tabel Rekap --------------------
+        function renderTabelRekap() {
+            const tbody = document.getElementById('tabelRekapDesa');
+            tbody.innerHTML = '';
+            let count = 0;
+            
+            for (const desaName in dataDesaSirampog) {
+                if (desaName === 'Semua Desa') continue;
+                const item = dataDesaSirampog[desaName];
+                const totalApb = item.apbdesBidang.reduce((a,b) => a+b, 0);
+                
+                // Menghindari error Syntax karena karakter kutip menggunakan template literal
+                tbody.innerHTML += `
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="p-3.5 font-medium text-gray-900">${desaName}</td>
+                        <td class="p-3.5">${item.pendudukL.toLocaleString('id-ID')} / ${item.pendudukP.toLocaleString('id-ID')}</td>
+                        <td class="p-3.5 font-semibold text-emerald-700">${item.perangkatTotal} Org</td>
+                        <td class="p-3.5">${item.posyanduTotal} Unit</td>
+                        <td class="p-3.5 text-amber-600 font-semibold">${item.stuntingTotal} Anak</td>
+                        <td class="p-3.5 text-rose-600 font-semibold">${item.atsTotal} Anak</td>
+                        <td class="p-3.5 font-bold text-gray-800">Rp ${totalApb.toLocaleString('id-ID')} Juta</td>
+                    </tr>`;
+                count++;
+            }
+            document.getElementById('totalDesaBadge').textContent = `Total ${count} Desa Binaan`;
+        }
+
+        // -------------------- Inisialisasi --------------------
+        window.onload = function() {
+            initCharts();
+            fetchData();
+        };
+    </script>
+</body>
+</html>
