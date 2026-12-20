@@ -733,7 +733,7 @@
       <div class="grid-3">
         <div class="card">
           <div class="muted">Checklist Berkas &amp; Prioritas (Desa Aktif)</div>
-          <div class="stat-value" id="statChecklist">0/13</div>
+          <div class="stat-value" id="statChecklist">0/35</div>
           <div class="muted" id="statChecklistPct">0% terpenuhi</div>
           <div class="progress-bar"><div class="progress-fill" id="barChecklist"></div></div>
         </div>
@@ -1465,6 +1465,7 @@
     let activeActivityFilter = "Semua";
 
     const DEFAULT_CHECKLIST = [
+      // --- BERKAS ADMINISTRASI ---
       { id: "c1", category: "Berkas Utama", label: "Surat Permohonan Evaluasi Raperdes APBDes / Perubahan APBDes", sub: "Ditujukan kepada bupati/wali kota melalui camat sesuai ketentuan daerah", checked: false },
       { id: "c2", category: "Berkas Utama", label: "Rancangan Peraturan Desa (Raperdes) tentang APBDes / Perubahan APBDes", sub: "Memuat struktur pendapatan, belanja, dan pembiayaan beserta rinciannya", checked: false },
       { id: "c3", category: "Perencanaan & Kesepakatan Desa", label: "Keputusan BPD dan Berita Acara Kesepakatan Bersama", sub: "Membuktikan rancangan telah dibahas dan disepakati bersama BPD", checked: false },
@@ -1474,10 +1475,42 @@
       { id: "c7", category: "Kewenangan & Pos Anggaran Khusus", label: "Dokumen pendukung penyertaan modal BUMDes (jika ada)", sub: "Aturan pendirian/pengelolaan BUMDes dan hasil uji kelayakan usaha", checked: false },
       { id: "c8", category: "Kewenangan & Pos Anggaran Khusus", label: "Dokumen pendukung pos khusus lain (jika ada)", sub: "Misalnya aturan pembentukan dana cadangan atau regulasi terkait PADes", checked: false },
       { id: "c9", category: "Pembanding Regulasi & Data Daerah", label: "Acuan pedoman penyusunan APBDes, transfer desa, dan standar biaya daerah", sub: "Menyesuaikan perbup/perwali tahun berjalan, pagu transfer, dan standar satuan harga", checked: false },
-      { id: "p1", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Kesesuaian Bidang Pembangunan Desa (4 Fokus Utama)", sub: "Kebutuhan dasar (stunting, kesehatan, ketahanan pangan, pengurangan beban warga miskin), sarana/prasarana & digitalisasi desa, ekonomi lokal (BUM Desa/wisata), serta SDA & lingkungan berkelanjutan", checked: false },
-      { id: "p2", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Kesesuaian Bidang Pemberdayaan Masyarakat (7 Fokus Utama)", sub: "Promosi kesehatan/Germas, partisipasi warga, kapasitas ekonomi produktif & kewirausahaan, seni/budaya, kesiapsiagaan bencana, ketahanan iklim, dan Pos Bantuan Hukum Desa bagi warga miskin", checked: false },
-      { id: "p3", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Penerapan PKTD (Upah 30%–50%) & Kepatuhan Larangan", sub: "Upah pekerja harian PKTD 30%–50% dari biaya kegiatan PKTD serta mematuhi ketentuan larangan dan pengecualian penggunaan Dana Desa", checked: false },
-      { id: "p4", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Rencana Publikasi & Pelaporan Prioritas Dana Desa", sub: "Rencana publikasi penetapan dan pelaksanaan minimal 1 kali setahun (nama, lokasi, besaran anggaran, sumber pendanaan)", checked: false }
+
+      // --- PASAL 5 AYAT (1): PEMENUHAN KEBUTUHAN DASAR ---
+      { id: "p5_1a", category: "Prioritas Pasal 5 (1) — Pemenuhan Kebutuhan Dasar", label: "a. Pencegahan dan penurunan stunting di Desa", sub: "Pasal 5 ayat (1) huruf a", checked: false },
+      { id: "p5_1b", category: "Prioritas Pasal 5 (1) — Pemenuhan Kebutuhan Dasar", label: "b. Perluasan akses layanan kesehatan sesuai kewenangan Desa", sub: "Pasal 5 ayat (1) huruf b", checked: false },
+      { id: "p5_1c", category: "Prioritas Pasal 5 (1) — Pemenuhan Kebutuhan Dasar", label: "c. Penguatan ketahanan pangan", sub: "Pasal 5 ayat (1) huruf c", checked: false },
+      { id: "p5_1d", category: "Prioritas Pasal 5 (1) — Pemenuhan Kebutuhan Dasar", label: "d. Pengurangan beban pengeluaran masyarakat miskin, masyarakat miskin ekstrem, dan Pekerja Miskin dan Tidak Mampu", sub: "Pasal 5 ayat (1) huruf d", checked: false },
+
+      // --- PASAL 5 AYAT (2): PEMBANGUNAN SARANA & PRASARANA DESA ---
+      { id: "p5_2a", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "a. Pembangunan sarana dan prasarana pendataan Desa", sub: "Pasal 5 ayat (2) huruf a", checked: false },
+      { id: "p5_2b", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "b. Pembangunan sarana dan prasarana dalam rangka pengentasan kemiskinan dan kawasan kumuh", sub: "Pasal 5 ayat (2) huruf b", checked: false },
+      { id: "p5_2c", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "c. Pembangunan sarana dan prasarana pengembangan listrik alternatif di Desa bagi Desa yang belum dialiri listrik", sub: "Pasal 5 ayat (2) huruf c", checked: false },
+      { id: "p5_2d", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "d. Pembangunan sarana dan prasarana transportasi", sub: "Pasal 5 ayat (2) huruf d", checked: false },
+      { id: "p5_2e", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "e. Pembangunan sarana dan prasarana informasi dan komunikasi", sub: "Pasal 5 ayat (2) huruf e", checked: false },
+      { id: "p5_2f", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "f. Pembangunan sarana dan prasarana dalam rangka peningkatan kualitas sumber daya manusia masyarakat Desa", sub: "Pasal 5 ayat (2) huruf f", checked: false },
+      { id: "p5_2g", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "g. Pembangunan sarana dan prasarana dalam rangka peningkatan keterlibatan masyarakat secara menyeluruh dalam pembangunan dan pemberdayaan masyarakat Desa", sub: "Pasal 5 ayat (2) huruf g", checked: false },
+      { id: "p5_2h", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "h. Pembangunan sarana dan prasarana dalam rangka Penyelenggaraan Penanggulangan Bencana alam dan nonalam berskala Desa", sub: "Pasal 5 ayat (2) huruf h", checked: false },
+      { id: "p5_2i", category: "Prioritas Pasal 5 (2) — Sarana dan Prasarana Desa", label: "i. Pembangunan sarana dan prasarana dalam rangka ketahanan iklim", sub: "Pasal 5 ayat (2) huruf i", checked: false },
+
+      // --- PASAL 5 AYAT (3): PENGEMBANGAN POTENSI EKONOMI LOKAL ---
+      { id: "p5_3a", category: "Prioritas Pasal 5 (3) — Pengembangan Potensi Ekonomi Lokal", label: "a. Pendirian, pengembangan, dan peningkatan kapasitas pengelolaan BUMDes / BUMDes bersama", sub: "Pasal 5 ayat (3) huruf a", checked: false },
+      { id: "p5_3b", category: "Prioritas Pasal 5 (3) — Pengembangan Potensi Ekonomi Lokal", label: "b. Pengembangan usaha ekonomi produktif yang diutamakan dikelola oleh BUMDes / BUMDes bersama", sub: "Pasal 5 ayat (3) huruf b", checked: false },
+      { id: "p5_3c", category: "Prioritas Pasal 5 (3) — Pengembangan Potensi Ekonomi Lokal", label: "c. Pengembangan Desa wisata", sub: "Pasal 5 ayat (3) huruf c", checked: false },
+
+      // --- PASAL 5 AYAT (4): PEMANFAATAN SDA & LINGKUNGAN BERKELANJUTAN ---
+      { id: "p5_4a", category: "Prioritas Pasal 5 (4) — SDA dan Lingkungan Berkelanjutan", label: "a. Pemanfaatan energi terbarukan", sub: "Pasal 5 ayat (4) huruf a", checked: false },
+      { id: "p5_4b", category: "Prioritas Pasal 5 (4) — SDA dan Lingkungan Berkelanjutan", label: "b. Pengelolaan lingkungan Desa", sub: "Pasal 5 ayat (4) huruf b", checked: false },
+      { id: "p5_4c", category: "Prioritas Pasal 5 (4) — SDA dan Lingkungan Berkelanjutan", label: "c. Pelestarian sumber daya alam Desa", sub: "Pasal 5 ayat (4) huruf c", checked: false },
+
+      // --- PASAL 6: PEMBERDAYAAN MASYARAKAT ---
+      { id: "p6_a", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "a. Penyelenggaraan promosi kesehatan dan gerakan masyarakat hidup sehat", sub: "Pasal 6 huruf a", checked: false },
+      { id: "p6_b", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "b. Penguatan partisipasi masyarakat dalam perencanaan, pelaksanaan, dan pengawasan pembangunan Desa", sub: "Pasal 6 huruf b", checked: false },
+      { id: "p6_c", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "c. Pengembangan kapasitas ekonomi produktif dan kewirausahaan masyarakat Desa", sub: "Pasal 6 huruf c", checked: false },
+      { id: "p6_d", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "d. Pengembangan seni budaya lokal", sub: "Pasal 6 huruf d", checked: false },
+      { id: "p6_e", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "e. Peningkatan kesiagaan masyarakat dalam rangka penanggulangan bencana alam dan nonalam berskala Desa", sub: "Pasal 6 huruf e", checked: false },
+      { id: "p6_f", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "f. Penguatan kapasitas masyarakat dalam rangka ketahanan iklim", sub: "Pasal 6 huruf f", checked: false },
+      { id: "p6_g", category: "Prioritas Pasal 6 — Pemberdayaan Masyarakat", label: "g. Fasilitasi akses bantuan hukum nonlitigasi melalui pos bantuan hukum Desa kepada masyarakat Desa yang dikategorikan sebagai warga miskin dan miskin ekstrem yang mengalami masalah hukum", sub: "Pasal 6 huruf g", checked: false }
     ];
 
     const DEFAULT_KELOMPOK_BELANJA = [
@@ -2729,7 +2762,7 @@
       const tbody = document.getElementById("rekapTableBody");
       const doneC = d.checklist.filter(x => x.checked).length;
       const totalC = d.checklist.length;
-      const prioritasItems = d.checklist.filter(x => x.category === "Kesesuaian Prioritas Permendes 11/2026");
+	  const prioritasItems = d.checklist.filter(x => x.category.startsWith("Prioritas Pasal "));
       const doneP = prioritasItems.filter(x => x.checked).length;
       const adjList = d.belanja.filter(x => x.status !== "Sesuai" && x.status !== "Belum Diperiksa");
       const totalSim = getTotalKelompokBelanja(d);
