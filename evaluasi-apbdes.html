@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Evaluasi APBDes oleh Camat - Kec. Sirampog</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --primary: #0f4c81;
+      --primary-hover: #0b3961;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef9c3;
+      --warn-text: #854d0e;
+      --bad-bg: #fee2e2;
+      --bad-text: #991b1b;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      background: #fff;
+      color: var(--primary);
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    button:hover { opacity: 0.92; }
+
+    button.btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    button.btn-primary:hover { background: var(--primary-hover); }
+
+    button.btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button.btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+    }
+
+    button.btn-outline {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    button.btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    body.present-mode header,
+    body.present-mode .toolbar,
+    body.present-mode .tabs {
+      display: none !important;
+    }
+
+    body.present-mode .container {
+      max-width: 1080px;
+      margin: 16px auto;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .desa-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="date"], textarea {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filter-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 0.875rem;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2, .card h3 {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+
+    .layout-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .paparan-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .slide-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      background: var(--surface-alt);
+    }
+
+    body.present-mode .slide-card {
+      padding: 28px;
+      background: #fff;
+      font-size: 1.05rem;
+    }
+
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .slide-title {
+      margin: 0 0 8px;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .point-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .point-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .point-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 4px 0;
+    }
+
+    .muted { color: var(--muted); font-size: 0.875rem; }
+
+    .baku-note {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border-left: 3px solid var(--primary);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .mini-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: #0284c7;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .mini-fill.over {
+      background: #dc2626;
+    }
+
+    .alert-box {
+      border: 1px solid #fca5a5;
+      background: #fef2f2;
+      color: #7f1d1d;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 14px;
+    }
+
+    .alert-box ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .ok-box {
+      border: 1px solid #86efac;
+      background: #f0fdf4;
+      color: #14532d;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+    }
+
+    .rec-box {
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0c4a6e;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .warn-box {
+      border: 1px solid #fcd34d;
+      background: #fffbeb;
+      color: #78350f;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+    }
+
+    .empty-box {
+      border: 1px dashed var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    tr.row-over {
+      background: #fef2f2;
+    }
+
+    tr.row-active {
+      background: #f0f9ff;
+    }
+
+    .calc-box {
+      margin-top: 8px;
+      padding: 10px;
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .calc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .calc-grid label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .calc-input {
+      width: 82px;
+      padding: 5px 7px;
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    .calc-select {
+      padding: 5px 7px;
+      font-size: 0.82rem;
+    }
+
+    .category-title {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 8px 12px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #fff;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+    }
+
+    .criteria-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .criteria-item {
+      border: 1px solid #e2e8f0;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .criteria-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .criteria-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .criteria-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .criteria-sub {
+      margin: 4px 0 0 28px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .pts-pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .score-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .activity-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .activity-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .activity-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .eval-row {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+
+    .eval-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-bad { background: var(--bad-bg); color: var(--bad-text); }
+    .badge-info { background: var(--info-bg); color: var(--info-text); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select, .field textarea { width: 100%; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th { background: var(--surface-alt); }
+
+    .num-input {
+      width: 145px;
+      text-align: right;
+    }
+
+    .pct-input {
+      width: 82px;
+      text-align: right;
+    }
+
+    .score-input {
+      width: 84px;
+      text-align: right;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    @media print {
+      header .header-actions,
+      .toolbar,
+      .tabs,
+      .filter-bar,
+      .paparan-toolbar,
+      .calc-box,
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      /* Sembunyikan semua panel saat cetak, lalu aktifkan hanya 2 tab yang diminta */
+      .panel {
+        display: none !important;
+      }
+
+      #panel-belanja,
+      #panel-hasil {
+        display: block !important;
+      }
+
+      #panel-belanja {
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .card {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Evaluasi APBDes oleh Camat — Kecamatan Sirampog</h1>
+      <p>Pemeriksaan berkas administrasi, simulasi belanja, 18 SDGs Desa, perancang kegiatan SDGs, paparan Permendes 11/2026, dan rekap seluruh desa</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-outline" onclick="printLaporanEvaluasi()">Cetak Laporan</button>
+      <button class="btn-outline" onclick="exportData()">Ekspor JSON</button>
+      <button class="btn-outline" onclick="document.getElementById('importFile').click()">Impor JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="toolbar">
+      <div class="desa-selector">
+        <label for="desaSelect"><strong>Desa Aktif (Kec. Sirampog):</strong></label>
+        <select id="desaSelect" onchange="switchDesa(this.value)"></select>
+      </div>
+      <div class="desa-selector">
+        <span class="muted" id="saveIndicator">Memuat data...</span>
+        <button class="btn-primary btn-sm" onclick="saveToGoogleSheet(true)">Simpan ke Sheet</button>
+        <button class="btn-secondary btn-sm" onclick="loadFromGoogleSheet(true)">Muat dari Sheet</button>
+        <button class="btn-danger" onclick="resetCurrentDesa()">Reset Desa Ini</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dashboard" onclick="openTab('dashboard')">Dashboard &amp; Rekap Desa</button>
+      <button class="tab-btn" data-tab="paparan" onclick="openTab('paparan')">Paparan Permendes 11/2026</button>
+      <button class="tab-btn" data-tab="checklist" onclick="openTab('checklist')">Checklist Berkas &amp; Prioritas</button>
+      <button class="tab-btn" data-tab="belanja" onclick="openTab('belanja')">Evaluasi &amp; Simulasi Belanja</button>
+      <button class="tab-btn" data-tab="sdgs" onclick="openTab('sdgs')">Indikator SDGs Desa</button>
+      <button class="tab-btn" data-tab="kegiatan" onclick="openTab('kegiatan')">Perancang Kegiatan SDGs</button>
+      <button class="tab-btn" data-tab="hasil" onclick="openTab('hasil')">Hasil Evaluasi</button>
+    </div>
+
+    <!-- TAB 1: DASHBOARD & REKAP DESA -->
+    <section id="panel-dashboard" class="panel active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="muted">Checklist Berkas &amp; Prioritas (Desa Aktif)</div>
+          <div class="stat-value" id="statChecklist">0/13</div>
+          <div class="muted" id="statChecklistPct">0% terpenuhi</div>
+          <div class="progress-bar"><div class="progress-fill" id="barChecklist"></div></div>
+        </div>
+        <div class="card">
+          <div class="muted">Evaluasi Pos Belanja (Desa Aktif)</div>
+          <div class="stat-value" id="statBelanja">0/6</div>
+          <div class="muted" id="statBelanjaDetail">0 sesuai • 0 perlu koreksi</div>
+          <div class="progress-bar"><div class="progress-fill" id="barBelanja"></div></div>
+        </div>
+        <div class="card">
+          <div class="muted">Rata-Rata Capaian 18 SDGs Desa</div>
+          <div class="stat-value" id="statSdgsAvg">0,0</div>
+          <div class="muted" id="statSdgsDetail">0/18 tujuan terisi</div>
+          <div class="muted" id="statKegiatanSummary">0 kegiatan SDGs • rata-rata 0,0</div>
+          <div class="muted" id="statTotalBelanja">Total belanja: Rp 0</div>
+          <div class="muted" id="statPeringatanBatas">0 kelompok melewati batas</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Rekap Status Evaluasi Seluruh Desa — Kecamatan Sirampog</h2>
+        <p class="muted" id="rekapKecamatanSummary">Memuat rekap seluruh desa...</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Desa</th>
+                <th>Rancangan &amp; Tahun</th>
+                <th>Checklist</th>
+                <th>Kriteria Belanja</th>
+                <th>Rata-Rata SDGs</th>
+                <th>Kegiatan SDGs</th>
+                <th>Total Belanja</th>
+                <th>Peringatan Batas</th>
+                <th>Status Evaluasi</th>
+                <th class="no-print">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="rekapSemuaDesaBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Identitas Pengajuan Raperdes (Desa Aktif)</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="tahunAnggaran">Tahun Anggaran</label>
+            <input type="number" id="tahunAnggaran" min="2020" max="2040" onchange="updateMeta()" />
+          </div>
+          <div class="field">
+            <label for="jenisRaperdes">Jenis Rancangan</label>
+            <select id="jenisRaperdes" onchange="updateMeta()">
+              <option value="Raperdes APBDes">Raperdes APBDes</option>
+              <option value="Raperdes Perubahan APBDes">Raperdes Perubahan APBDes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tanggalTerima">Tanggal Berkas Diterima Kecamatan</label>
+            <input type="date" id="tanggalTerima" onchange="updateMeta()" />
+          </div>
+          <div class="field">
+            <label for="statusEvaluasi">Status Evaluasi Camat</label>
+            <select id="statusEvaluasi" onchange="updateMeta()">
+              <option value="Dalam Pemeriksaan">Dalam Pemeriksaan</option>
+              <option value="Perlu Penyesuaian Desa">Perlu Penyesuaian Desa</option>
+              <option value="Disetujui untuk Ditetapkan">Disetujui untuk Ditetapkan</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Alur Singkat Evaluasi APBDes oleh Camat</h2>
+        <ol>
+          <li><strong>Penyusunan &amp; kesepakatan awal:</strong> Pemerintah desa menyusun rancangan anggaran dan membahasnya bersama Badan Permusyawaratan Desa (BPD).</li>
+          <li><strong>Pengajuan evaluasi:</strong> Rancangan yang termasuk objek evaluasi disampaikan kepada bupati/wali kota melalui camat beserta dokumen pendukung.</li>
+          <li><strong>Pemeriksaan oleh camat:</strong> Tim evaluasi kecamatan menelaah kelengkapan berkas, legalitas, sinkronisasi perencanaan, kesesuaian prioritas Dana Desa, kewajaran pos belanja, keterarahan kegiatan SDGs, serta indikator SDGs Desa.</li>
+          <li><strong>Tindak lanjut desa:</strong> Pemerintah desa memperbaiki rancangan sesuai catatan hasil evaluasi sebelum ditetapkan menjadi peraturan desa.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- TAB 2: PAPARAN PRIORITAS PERMENDES NO. 11 TAHUN 2026 -->
+    <section id="panel-paparan" class="panel">
+      <div class="card">
+        <div class="paparan-toolbar">
+          <div>
+            <h2>Paparan Prioritas Penggunaan Dana Desa — Permendes No. 11 Tahun 2026</h2>
+            <div class="muted">Ditetapkan 13 November 2026, diundangkan 2 Desember 2026 (mencabut Permendesa PDTT No. 7 Tahun 2023)</div>
+          </div>
+          <div class="desa-selector no-print">
+            <button type="button" class="filter-btn" onclick="prevSlide()">← Sebelumnya</button>
+            <span class="muted" id="slideCounter">1 / 4</span>
+            <button type="button" class="filter-btn" onclick="nextSlide()">Berikutnya →</button>
+            <button type="button" class="btn-primary btn-sm" id="btnPresentMode" onclick="togglePresentMode()">Mode Presentasi</button>
+          </div>
+        </div>
+
+        <div class="filter-bar no-print" id="paparanSelectorBar"></div>
+        <div id="paparanSlideContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3>Ringkasan Poin Kunci untuk Bahan Evaluasi Kecamatan</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Topik</th>
+              <th>Ketentuan Utama Permendes No. 11 Tahun 2026</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bidang Penggunaan</strong></td>
+              <td>Diarahkan pada <strong>Bidang Pembangunan Desa</strong> dan <strong>Bidang Pemberdayaan Masyarakat</strong> sesuai kewenangan desa, program prioritas nasional, dan SDGs Desa.</td>
+            </tr>
+            <tr>
+              <td><strong>4 Arah Pembangunan Desa</strong></td>
+              <td>Pemenuhan kebutuhan dasar (stunting, akses layanan kesehatan, ketahanan pangan, pengurangan beban warga miskin/miskin ekstrem); pembangunan sarana &amp; prasarana desa (pendataan/digitalisasi, transportasi, informasi &amp; komunikasi, penanggulangan bencana, ketahanan iklim); pengembangan potensi ekonomi lokal (BUM Desa/BUM Desa Bersama, usaha produktif, desa wisata); serta pemanfaatan SDA &amp; lingkungan berkelanjutan.</td>
+            </tr>
+            <tr>
+              <td><strong>7 Fokus Pemberdayaan Masyarakat</strong></td>
+              <td>Promosi kesehatan &amp; hidup sehat, penguatan partisipasi masyarakat, peningkatan kapasitas ekonomi produktif &amp; kewirausahaan, seni &amp; budaya lokal, kesiapsiagaan bencana, ketahanan iklim, serta fasilitasi bantuan hukum nonlitigasi melalui Pos Bantuan Hukum Desa bagi warga miskin/miskin ekstrem.</td>
+            </tr>
+            <tr>
+              <td><strong>PKTD &amp; Publikasi</strong></td>
+              <td>Pelaksanaan diutamakan melalui swakelola dan <strong>Padat Karya Tunai Desa (PKTD)</strong> dengan upah pekerja harian <strong>30%–50%</strong> dari biaya kegiatan PKTD, serta wajib dipublikasikan kepada masyarakat minimal 1 kali setahun.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST BERKAS & PRIORITAS -->
+    <section id="panel-checklist" class="panel">
+      <div class="card">
+        <h2>Checklist Kelengkapan Berkas &amp; Kesesuaian Prioritas Permendes 11/2026</h2>
+        <p class="muted">Centang dokumen yang sudah diverifikasi kelengkapan dan kesesuaiannya dengan prioritas penggunaan Dana Desa berdasarkan Permendes No. 11 Tahun 2026.</p>
+        <div id="checklistContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EVALUASI & SIMULASI BELANJA -->
+    <section id="panel-belanja" class="panel">
+      <div class="card">
+        <h2>Simulasi Persentase &amp; Batas Kelompok Belanja Desa</h2>
+        <p class="muted">Masukkan nominal pagu tiap kelompok belanja (Rp) dan batas maksimum persentase (%) sesuai ketentuan daerah. Jika porsi aktual melebihi batas yang diinput, peringatan otomatis akan muncul.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kelompok Belanja Desa</th>
+                <th>Nominal (Rp)</th>
+                <th>Porsi Aktual (%)</th>
+                <th>Batas Maks (%)</th>
+                <th>Selisih vs Batas</th>
+                <th>Status Batas</th>
+              </tr>
+            </thead>
+            <tbody id="simulasiBody"></tbody>
+            <tfoot>
+              <tr>
+                <th>Total Belanja Desa</th>
+                <th id="simTotalNominal">Rp 0</th>
+                <th id="simTotalPct">0,0%</th>
+                <th id="simTotalBatas">-</th>
+                <th>-</th>
+                <th id="simStatusSummary">-</th>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div id="peringatanBatasContainer"></div>
+      </div>
+
+      <div class="card">
+        <h2>Lembar Pemeriksaan Kriteria Pos Belanja Desa</h2>
+        <p class="muted">Saring kriteria berdasarkan status pemeriksaan atau ubah status serta catatan temuan pada tiap kriteria.</p>
+        <div class="filter-bar" id="belanjaFilterBar"></div>
+        <div id="belanjaContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: INDIKATOR CAPAIAN 18 SDGS DESA -->
+    <section id="panel-sdgs" class="panel">
+      <div class="card">
+        <h2>Indikator Baku &amp; Capaian 18 Tujuan SDGs Desa — <span id="sdgsDesaLabel">Desa Batursari</span></h2>
+        <p class="muted">Setiap tujuan dilengkapi <strong>indikator baku acuan berbasis data</strong>. Nilai target bawaan SDGs 5 diatur ke <strong>30%</strong> sebagai patokan awal keterwakilan/partisipasi perempuan dan dapat disesuaikan dengan data mikro atau ketentuan desa.</p>
+        <div class="grid-3">
+          <div class="card" style="margin-bottom:0;">
+            <div class="muted">Rata-Rata Nilai SDGs Desa</div>
+            <div class="stat-value" id="sdgsTabAvg">0,0</div>
+            <div class="muted" id="sdgsTabCount">0 dari 18 tujuan bernilai</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="muted">Tujuan Berstatus Terpenuhi</div>
+            <div class="stat-value" id="sdgsTabTerpenuhi">0/18</div>
+            <div class="muted" id="sdgsTabPerluPerhatian">0 perlu perhatian</div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <div class="muted">Progres Pengisian 18 Tujuan</div>
+            <div class="stat-value" id="sdgsTabPct">0%</div>
+            <div class="progress-bar"><div class="progress-fill" id="barSdgsFill"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Daftar 18 Tujuan SDGs Desa, Indikator Baku &amp; Kalkulator Skor</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Tujuan SDGs Desa, Indikator Baku &amp; Kalkulator (0–100)</th>
+                <th>Nilai (0–100)</th>
+                <th>Status</th>
+                <th>Catatan Keterkaitan Anggaran / Kegiatan</th>
+              </tr>
+            </thead>
+            <tbody id="sdgsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PERANCANG & PENILAI KETERARAHAN KEGIATAN SDGS -->
+    <section id="panel-kegiatan" class="panel">
+      <div class="layout-grid-2">
+        <div>
+          <div class="card">
+            <h2>1. Perancang Kegiatan SDGs — <span id="kegiatanDesaLabel">Desa Batursari</span></h2>
+            <p class="muted">Pilih <strong>Substansi Kegiatan</strong> dan <strong>Penerima Manfaat</strong> untuk mendapat saran SDGs Utama, lalu lengkapi data dasar (*baseline*) serta indikator target perubahan.</p>
+
+            <div class="field">
+              <label for="actTitle">Nama / Judul Rancangan Kegiatan</label>
+              <input type="text" id="actTitle" placeholder="Contoh: PMT Lokal &amp; Kelas Gizi Balita" oninput="updateActivityLiveEval()" />
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="actSubstance">Substansi / Domain Utama Kegiatan</label>
+                <select id="actSubstance" onchange="onActSubstanceOrTargetChange()">
+                  <option value="">-- Pilih substansi kegiatan --</option>
+                  <option value="kemiskinan">Pengentasan kemiskinan &amp; perlindungan warga miskin</option>
+                  <option value="gizi_pangan">Ketahanan pangan, gizi &amp; penurunan stunting</option>
+                  <option value="kesehatan">Akses &amp; layanan kesehatan dasar / Posyandu</option>
+                  <option value="pendidikan">Akses pendidikan, PAUD &amp; peningkatan literasi</option>
+                  <option value="perempuan">Partisipasi, kepemimpinan &amp; pemberdayaan perempuan</option>
+                  <option value="air_sanitasi">Air minum layak &amp; sanitasi/jamban</option>
+                  <option value="energi">Akses listrik &amp; energi bersih/terbarukan</option>
+                  <option value="ekonomi_bumdes">BUM Desa, usaha mikro, lapangan kerja &amp; wisata desa</option>
+                  <option value="infrastruktur_sid">Jalan/akses desa, konektivitas &amp; sistem informasi desa</option>
+                  <option value="kesenjangan">Pengurangan ketimpangan akses antar-kelompok warga</option>
+                  <option value="permukiman">Kelayakan hunian, drainase &amp; tata kawasan permukiman</option>
+                  <option value="sampah_produksi">Pengelolaan sampah/limbah &amp; produksi sadar lingkungan</option>
+                  <option value="iklim_bencana">Ketahanan iklim, konservasi &amp; kesiapsiagaan bencana</option>
+                  <option value="sumber_air">Perlindungan sumber mata air &amp; ekosistem perairan</option>
+                  <option value="lahan_hutan">Rehabilitasi lahan kritis, hutan &amp; lingkungan darat</option>
+                  <option value="hukum_keadilan">Pelayanan administrasi, ketertiban &amp; bantuan hukum warga</option>
+                  <option value="kemitraan_pub">Kemitraan lintas pihak &amp; publikasi informasi desa</option>
+                  <option value="kelembagaan_budaya">Kelembagaan masyarakat, adat &amp; pelestarian budaya</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="actTargetGroup">Penerima Manfaat / Sasaran Utama</label>
+                <select id="actTargetGroup" onchange="onActSubstanceOrTargetChange()">
+                  <option value="">-- Pilih penerima manfaat --</option>
+                  <option value="miskin_ekstrem">Keluarga miskin / miskin ekstrem / rentan</option>
+                  <option value="balita_bumil">Balita, ibu hamil &amp; ibu menyusui</option>
+                  <option value="warga_umum">Seluruh warga / rukun tetangga tertentu</option>
+                  <option value="anak_sekolah">Anak usia sekolah / remaja desa</option>
+                  <option value="perempuan">Perempuan / kelompok perempuan desa</option>
+                  <option value="pelaku_usaha">Pelaku UMKM / petani / pengelola BUM Desa</option>
+                  <option value="kawasan_rentan">Kawasan rawan bencana / lahan kritis / lingkungan</option>
+                  <option value="lembaga_desa">Pengurus lembaga kemasyarakatan / adat / kader</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="actPrimarySdgs">SDGs Desa Utama yang Diklaim</label>
+                <select id="actPrimarySdgs" onchange="updateActivityLiveEval()"></select>
+              </div>
+              <div class="field">
+                <label for="actSecondarySdgs">SDGs Desa Pendukung (Opsional)</label>
+                <select id="actSecondarySdgs" onchange="updateActivityLiveEval()"></select>
+              </div>
+              <div class="field">
+                <label for="actPagu">Perkiraan Pagu (Rp, Opsional)</label>
+                <input type="number" id="actPagu" min="0" step="1000" placeholder="0" oninput="updateActivityLiveEval()" />
+              </div>
+            </div>
+
+            <div id="actRecommendationBox" class="rec-box"></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="actBaseline">Data Dasar / Kondisi Awal (*Baseline*)</label>
+                <input type="text" id="actBaseline" placeholder="Contoh: Prevalensi stunting balita 18% berdasarkan data Posyandu/puskesmas" oninput="updateActivityLiveEval()" />
+              </div>
+              <div class="field">
+                <label for="actIndicatorTarget">Indikator &amp; Target Perubahan Terukur</label>
+                <input type="text" id="actIndicatorTarget" placeholder="Contoh: Menurunkan prevalensi stunting balita menjadi 12% pada akhir tahun" oninput="updateActivityLiveEval()" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="actNotes">Catatan Logika Kegiatan / Pelaksanaan (PKTD, Kewenangan, dsb.)</label>
+              <textarea id="actNotes" placeholder="Jelaskan kaitan langsung kegiatan dengan target SDGs, skema swakelola/PKTD bila ada, atau catatan evaluasi..."></textarea>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>2. Uji 5 Kriteria Keterarahan ke Target SDGs</h2>
+            <p class="muted">Centang kriteria yang terpenuhi secara nyata pada rancangan kegiatan (total `100` poin).</p>
+
+            <div class="criteria-list">
+              <div class="criteria-item">
+                <div class="criteria-head">
+                  <label>
+                    <input type="checkbox" id="actCrit1" onchange="updateActivityLiveEval()" />
+                    <span>Menjawab masalah nyata berbasis data dasar (*baseline*) SDGs yang diklaim</span>
+                  </label>
+                  <span class="pts-pill">+25 poin</span>
+                </div>
+                <p class="criteria-sub">Ada angka atau kondisi faktual desa yang mendukung perlunya kegiatan pada tujuan tersebut.</p>
+              </div>
+
+              <div class="criteria-item">
+                <div class="criteria-head">
+                  <label>
+                    <input type="checkbox" id="actCrit2" onchange="updateActivityLiveEval()" />
+                    <span>Penerima manfaat &amp; lokasi sasaran tepat sesuai definisi target SDGs</span>
+                  </label>
+                  <span class="pts-pill">+20 poin</span>
+                </div>
+                <p class="criteria-sub">Kelompok sasaran dan wilayah kegiatan benar-benar menyasar pihak yang relevan dengan tujuan SDGs.</p>
+              </div>
+
+              <div class="criteria-item">
+                <div class="criteria-head">
+                  <label>
+                    <input type="checkbox" id="actCrit3" onchange="updateActivityLiveEval()" />
+                    <span>Alur logika *input → output → outcome* jelas dan masuk akal</span>
+                  </label>
+                  <span class="pts-pill">+20 poin</span>
+                </div>
+                <p class="criteria-sub">Anggaran dan keluaran kegiatan secara logis mendorong perbaikan indikator tujuan yang diklaim.</p>
+              </div>
+
+              <div class="criteria-item">
+                <div class="criteria-head">
+                  <label>
+                    <input type="checkbox" id="actCrit4" onchange="updateActivityLiveEval()" />
+                    <span>Masuk kewenangan desa &amp; selaras prioritas penggunaan Dana Desa</span>
+                  </label>
+                  <span class="pts-pill">+15 poin</span>
+                </div>
+                <p class="criteria-sub">Selaras dengan kewenangan desa serta arah pembangunan/pemberdayaan dan ketentuan pelaksanaan yang berlaku.</p>
+              </div>
+
+              <div class="criteria-item">
+                <div class="criteria-head">
+                  <label>
+                    <input type="checkbox" id="actCrit5" onchange="updateActivityLiveEval()" />
+                    <span>Memiliki indikator hasil dan target capaian yang terukur</span>
+                  </label>
+                  <span class="pts-pill">+20 poin</span>
+                </div>
+                <p class="criteria-sub">Keberhasilan diukur dari perubahan kondisi/indikator, bukan sekadar terlaksananya belanja atau seremoni.</p>
+              </div>
+            </div>
+
+            <div class="filter-bar no-print">
+              <button type="button" class="btn-primary" id="btnSavePlannedActivity" onclick="savePlannedActivity()">Simpan Kegiatan Desa</button>
+              <button type="button" class="btn-secondary" onclick="clearPlannedActivityForm()">Bersihkan Form</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>3. Hasil Penilaian Rancangan Saat Ini</h2>
+            <div class="score-hero">
+              <div>
+                <div class="muted">Skor Keterarahan SDGs</div>
+                <div class="score-num" id="actLiveScoreText">0 / 100</div>
+              </div>
+              <div style="text-align:right;">
+                <span class="badge badge-bad" id="actLiveStatusBadge">Perlu Revisi Klaim</span>
+                <div class="muted" id="actLiveSdgsSummary" style="margin-top:4px;">SDGs Utama: Belum dipilih</div>
+              </div>
+            </div>
+
+            <div class="progress-bar">
+              <div class="progress-fill" id="actLiveProgressBar"></div>
+            </div>
+
+            <div id="actMismatchWarningBox"></div>
+            <div id="actLiveGuidanceList" class="muted"></div>
+          </div>
+
+          <div class="card">
+            <h2>4. Daftar Rancangan Kegiatan Desa Aktif</h2>
+            <div class="filter-bar no-print" id="actFilterBar"></div>
+            <div id="plannedActivitiesListContainer"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: HASIL EVALUASI -->
+    <section id="panel-hasil" class="panel">
+      <div class="card">
+        <h2>Catatan Hasil Evaluasi Camat &amp; Tindak Lanjut Desa</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="namaCamat">Nama / Jabatan Evaluator Kecamatan</label>
+            <input type="text" id="namaCamat" placeholder="Contoh: Tim Evaluasi Kecamatan Sirampog / Camat" onchange="updateMeta()" />
+          </div>
+          <div class="field">
+            <label for="nomorCatatan">Nomor / Tanggal Catatan Evaluasi</label>
+            <input type="text" id="nomorCatatan" placeholder="Contoh: 900/... / 2026" onchange="updateMeta()" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:12px;">
+          <label for="catatanUmum">Ringkasan Hasil Evaluasi Camat</label>
+          <textarea id="catatanUmum" placeholder="Tuliskan kesimpulan keselarasan aturan, perencanaan, dan struktur anggaran..." onchange="updateMeta()"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="tindakLanjut">Rencana Tindak Lanjut &amp; Perbaikan Pemerintah Desa</label>
+          <textarea id="tindakLanjut" placeholder="Tuliskan langkah perbaikan yang wajib dilakukan pemerintah desa sebelum penetapan Perdes..." onchange="updateMeta()"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Ringkasan Rekapitulasi Cetak (Desa Aktif)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th>Capaian / Status</th>
+              <th>Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="rekapTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "evaluasi_apbdes_sirampog_v9";
+	const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbwq-w6pX6v3QtEJoatEl4auTvNcbgG1Wo_dJwyXi2OFGOLW7bVyKtCG3JeVabS0YkF9EQ/exec";
+
+    const STATUS_OPTIONS = ["Belum Diperiksa", "Sesuai", "Perlu Penyesuaian", "Tidak Sesuai"];
+    const SDGS_STATUS_OPTIONS = ["Belum Terisi", "Perlu Perhatian", "Cukup", "Terpenuhi"];
+    const DESA_SIRAMPOG = [
+      "Desa Batursari",
+      "Desa Benda",
+      "Desa Buniwah",
+      "Desa Dawuhan",
+      "Desa Igirklanceng",
+      "Desa Kaligiri",
+      "Desa Kaliloka",
+      "Desa Manggis",
+      "Desa Mendala",
+      "Desa Mlayang",
+      "Desa Plompong",
+      "Desa Sridadi",
+      "Desa Wanareja"
+    ];
+
+    const DEFAULT_18_SDGS = [
+      {
+        id: "s1",
+        code: "SDGs 1",
+        name: "Desa Tanpa Kemiskinan",
+        standardIndicator: "% keluarga/warga miskin & miskin ekstrem (data DTKS/Regsosek/pendataan desa) — Target ideal: 0%, Batas acuan awal: 40%",
+        defaultDir: "down",
+        defaultWorst: 40,
+        defaultTarget: 0
+      },
+      {
+        id: "s2",
+        code: "SDGs 2",
+        name: "Desa Tanpa Kelaparan",
+        standardIndicator: "% balita stunting / rumah tangga rawan pangan — Target ideal: 0%, Batas acuan awal: 30%",
+        defaultDir: "down",
+        defaultWorst: 30,
+        defaultTarget: 0
+      },
+      {
+        id: "s3",
+        code: "SDGs 3",
+        name: "Desa Sehat dan Sejahtera",
+        standardIndicator: "% warga/balita mengakses layanan kesehatan dasar (Posyandu/Puskesmas/JKN) — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s4",
+        code: "SDGs 4",
+        name: "Pendidikan Desa Berkualitas",
+        standardIndicator: "% anak usia sekolah (PAUD/SD/SMP) bersekolah & angka partisipasi pendidikan — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s5",
+        code: "SDGs 5",
+        name: "Keterlibatan Perempuan Desa",
+        standardIndicator: "% keterwakilan/partisipasi perempuan dalam musyawarah, kepengurusan & kegiatan desa — Target awal: 30% (sesuaikan dengan data & ketentuan desa), Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 30
+      },
+      {
+        id: "s6",
+        code: "SDGs 6",
+        name: "Desa Layak Air Bersih dan Sanitasi",
+        standardIndicator: "% keluarga memiliki akses air minum layak & jamban/sanitasi layak — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s7",
+        code: "SDGs 7",
+        name: "Desa Berenergi Bersih dan Terbarukan",
+        standardIndicator: "% keluarga pengguna listrik/sumber energi bersih & aman — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s8",
+        code: "SDGs 8",
+        name: "Pertumbuhan Ekonomi Desa Merata",
+        standardIndicator: "% angkatan kerja terserap / unit usaha mikro & BUM Desa aktif — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s9",
+        code: "SDGs 9",
+        name: "Infrastruktur dan Inovasi Desa Sesuai Kebutuhan",
+        standardIndicator: "% jalan/jembatan/akses desa kondisi baik & layanan digital/informasi desa aktif — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s10",
+        code: "SDGs 10",
+        name: "Desa Tanpa Kesenjangan",
+        standardIndicator: "% ketimpangan/kesenjangan akses layanan & ekonomi antarkelompok warga — Target ideal: 0%, Batas acuan awal: 50%",
+        defaultDir: "down",
+        defaultWorst: 50,
+        defaultTarget: 0
+      },
+      {
+        id: "s11",
+        code: "SDGs 11",
+        name: "Kawasan Pemukiman Desa Berkelanjutan",
+        standardIndicator: "% rumah/kawasan permukiman memenuhi standar hunian layak & drainase/persampahan — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s12",
+        code: "SDGs 12",
+        name: "Konsumsi dan Produksi Desa yang Sadar Lingkungan",
+        standardIndicator: "% rumah tangga/usaha menerapkan pemilahan sampah, pengurangan limbah & praktik ramah lingkungan — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s13",
+        code: "SDGs 13",
+        name: "Desa Tanggap Perubahan Iklim",
+        standardIndicator: "% kawasan/warga terlindungi upaya adaptasi iklim, konservasi lahan & mitigasi bencana — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s14",
+        code: "SDGs 14",
+        name: "Desa Peduli Lingkungan Laut",
+        standardIndicator: "% kesesuaian pengelolaan sumber daya air/perairan & perlindungan ekosistem air desa — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s15",
+        code: "SDGs 15",
+        name: "Desa Peduli Lingkungan Darat",
+        standardIndicator: "% lahan kritis/hutan/sempadan yang dihijaukan & dijaga kelestariannya — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s16",
+        code: "SDGs 16",
+        name: "Desa Damai dan Berkeadilan",
+        standardIndicator: "% penyelesaian konflik/layanan administrasi kependudukan & bantuan hukum warga — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s17",
+        code: "SDGs 17",
+        name: "Kemitraan untuk Pembangunan Desa",
+        standardIndicator: "% program/kegiatan desa yang didukung kerja sama/kemitraan lintas pihak & publikasi APBDes — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      },
+      {
+        id: "s18",
+        code: "SDGs 18",
+        name: "Kelembagaan Desa Dinamis dan Budaya Desa Adaptif",
+        standardIndicator: "% lembaga kemasyarakatan/adat/budaya desa aktif & pelestarian nilai budaya lokal — Target ideal: 100%, Batas bawah: 0%",
+        defaultDir: "up",
+        defaultWorst: 0,
+        defaultTarget: 100
+      }
+    ];
+
+    const SUBSTANCE_TO_SDGS = {
+      kemiskinan: { sdgs: 1, label: "SDGs 1 (Desa Tanpa Kemiskinan)", reason: "Menyasar pengurangan kemiskinan atau perlindungan dasar warga miskin." },
+      gizi_pangan: { sdgs: 2, label: "SDGs 2 (Desa Tanpa Kelaparan)", reason: "Berkaitan langsung dengan ketahanan pangan, pemenuhan gizi, dan penurunan stunting." },
+      kesehatan: { sdgs: 3, label: "SDGs 3 (Desa Sehat dan Sejahtera)", reason: "Fokus pada akses layanan kesehatan dasar, promotif/preventif, atau kesehatan warga." },
+      pendidikan: { sdgs: 4, label: "SDGs 4 (Pendidikan Desa Berkualitas)", reason: "Mendorong akses pendidikan, pembelajaran, atau peningkatan kualitas pendidikan warga." },
+      perempuan: { sdgs: 5, label: "SDGs 5 (Keterlibatan Perempuan Desa)", reason: "Fokus pada keterwakilan, partisipasi, atau penguatan peran perempuan." },
+      air_sanitasi: { sdgs: 6, label: "SDGs 6 (Desa Layak Air Bersih dan Sanitasi)", reason: "Berhubungan langsung dengan air minum layak dan sanitasi/jamban." },
+      energi: { sdgs: 7, label: "SDGs 7 (Desa Berenergi Bersih dan Terbarukan)", reason: "Mengarah pada penyediaan energi bersih, aman, atau terbarukan." },
+      ekonomi_bumdes: { sdgs: 8, label: "SDGs 8 (Pertumbuhan Ekonomi Desa Merata)", reason: "Mendorong usaha ekonomi produktif, BUM Desa, atau penyerapan tenaga kerja." },
+      infrastruktur_sid: { sdgs: 9, label: "SDGs 9 (Infrastruktur dan Inovasi Desa Sesuai Kebutuhan)", reason: "Fokus pada konektivitas/prasarana fisik desa atau sistem informasi/inovasi desa." },
+      kesenjangan: { sdgs: 10, label: "SDGs 10 (Desa Tanpa Kesenjangan)", reason: "Menekan kesenjangan akses atau ketimpangan antarkelompok sosial-ekonomi." },
+      permukiman: { sdgs: 11, label: "SDGs 11 (Kawasan Pemukiman Desa Berkelanjutan)", reason: "Menata kawasan permukiman, kelayakan hunian, atau drainase lingkungan permukiman." },
+      sampah_produksi: { sdgs: 12, label: "SDGs 12 (Konsumsi dan Produksi Desa yang Sadar Lingkungan)", reason: "Menekankan pengelolaan sampah/limbah atau pola produksi ramah lingkungan." },
+      iklim_bencana: { sdgs: 13, label: "SDGs 13 (Desa Tanggap Perubahan Iklim)", reason: "Memperkuat ketahanan terhadap perubahan iklim dan kesiapsiagaan bencana." },
+      sumber_air: { sdgs: 14, label: "SDGs 14 (Desa Peduli Lingkungan Laut)", reason: "Berkaitan dengan pelestarian sumber daya air/perairan dan ekosistem air setempat." },
+      lahan_hutan: { sdgs: 15, label: "SDGs 15 (Desa Peduli Lingkungan Darat)", reason: "Fokus pada pemulihan lahan kritis, tutupan vegetasi, dan ekosistem darat." },
+      hukum_keadilan: { sdgs: 16, label: "SDGs 16 (Desa Damai dan Berkeadilan)", reason: "Mendorong pelayanan administrasi, ketertiban/keamanan, atau bantuan hukum warga." },
+      kemitraan_pub: { sdgs: 17, label: "SDGs 17 (Kemitraan untuk Pembangunan Desa)", reason: "Menekankan kemitraan multipihak, pendanaan kolaboratif, atau transparansi/publikasi." },
+      kelembagaan_budaya: { sdgs: 18, label: "SDGs 18 (Kelembagaan Desa Dinamis dan Budaya Desa Adaptif)", reason: "Memperkuat kelembagaan desa, kearifan lokal, dan pelestarian budaya." }
+    };
+
+    const TARGET_HINTS = {
+      miskin_ekstrem: [1, 2, 10],
+      balita_bumil: [2, 3],
+      warga_umum: [3, 6, 7, 9, 11, 16, 17],
+      anak_sekolah: [4, 10],
+      perempuan: [5, 8, 10],
+      pelaku_usaha: [8, 12],
+      kawasan_rentan: [11, 13, 14, 15],
+      lembaga_desa: [17, 18]
+    };
+
+    const PAPARAN_SLIDES = [
+      {
+        shortLabel: "1. Arah & Dasar Aturan",
+        tag: "Dasar Kebijakan • Permendes No. 11 Tahun 2026",
+        title: "Arah Prioritas Penggunaan Dana Desa & Ketentuan Umum",
+        summary: "Dana Desa diprioritaskan untuk membiayai Bidang Pembangunan Desa dan Bidang Pemberdayaan Masyarakat sesuai kewenangan desa, program prioritas nasional, dan SDGs Desa.",
+        points: [
+          { head: "Status Regulasi", body: "Ditetapkan 13 November 2026 dan diundangkan 2 Desember 2026; mencabut Permendesa PDTT No. 7 Tahun 2023 (ketentuan sebelumnya berlaku sampai akhir tahun anggaran 2026)." },
+          { head: "Dua Bidang Utama", body: "Fokus pada Bidang Pembangunan Desa dan Bidang Pemberdayaan Masyarakat melalui Musyawarah Desa, RKP Desa, dan APB Desa." },
+          { head: "Kewenangan & Keselarasan", body: "Pelaksanaan disesuaikan dengan kewenangan desa serta diselaraskan dengan arah pembangunan daerah dan kebutuhan riil warga." }
+        ]
+      },
+      {
+        shortLabel: "2. Pembangunan Desa (4 Arah)",
+        tag: "Bidang Pembangunan Desa • 4 Fokus Utama",
+        title: "Empat Arah Pembangunan Desa dalam Permendes 11/2026",
+        summary: "Pembangunan desa diarahkan untuk pemenuhan kebutuhan dasar, sarana-prasarana desa, ekonomi lokal, serta kelestarian sumber daya alam dan lingkungan.",
+        points: [
+          { head: "Pemenuhan Kebutuhan Dasar", body: "Pencegahan & penurunan stunting, perluasan akses layanan kesehatan sesuai kewenangan desa, penguatan ketahanan pangan, dan pengurangan beban warga miskin/miskin ekstrem." },
+          { head: "Sarana & Prasarana Desa", body: "Pendataan desa & digitalisasi/sistem informasi desa, transportasi, informasi & komunikasi, penanggulangan bencana, serta ketahanan iklim." },
+          { head: "Potensi Ekonomi Lokal & SDA", body: "Pendirian/pengembangan BUM Desa & BUM Desa Bersama, usaha ekonomi produktif, desa wisata, energi terbarukan, dan pelestarian lingkungan berkelanjutan." }
+        ]
+      },
+      {
+        shortLabel: "3. Pemberdayaan Masyarakat",
+        tag: "Bidang Pemberdayaan Masyarakat • 7 Fokus Kegiatan",
+        title: "Penguatan Kapasitas & Perlindungan Sosial Warga Desa",
+        summary: "Pemberdayaan masyarakat menekankan peningkatan keterampilan, partisipasi warga, ketahanan iklim/bencana, dan akses keadilan bagi kelompok rentan.",
+        points: [
+          { head: "Kesehatan, Partisipasi & Ekonomi", body: "Promosi kesehatan & Germas, penguatan partisipasi masyarakat dalam perencanaan/pelaksanaan/pengawasan, serta peningkatan kapasitas ekonomi produktif & kewirausahaan." },
+          { head: "Budaya, Bencana & Iklim", body: "Pengembangan seni dan budaya lokal, peningkatan kesiapsiagaan masyarakat menghadapi bencana alam/nonalam, serta penguatan kapasitas ketahanan iklim." },
+          { head: "Bantuan Hukum Warga Miskin", body: "Fasilitasi akses bantuan hukum nonlitigasi melalui Pos Bantuan Hukum Desa bagi masyarakat miskin dan miskin ekstrem." }
+        ]
+      },
+      {
+        shortLabel: "4. PKTD & Kewajiban Publikasi",
+        tag: "Pelaksanaan Swakelola & Transparansi Anggaran",
+        title: "Padat Karya Tunai Desa (PKTD) & Kewajiban Publikasi",
+        summary: "Kegiatan Dana Desa diutamakan secara swakelola dengan pola PKTD serta wajib dipublikasikan kepada masyarakat secara berkala.",
+        points: [
+          { head: "Skema Upah PKTD (30%–50%)", body: "Alokasi upah pekerja harian pada kegiatan PKTD ditetapkan minimal 30% dan maksimal 50% dari biaya kegiatan PKTD, memprioritaskan warga miskin, penganggur, setengah penganggur, dan perempuan kepala keluarga." },
+          { head: "Kewajiban Publikasi", body: "Pemerintah desa wajib mempublikasikan penetapan dan pelaksanaan prioritas penggunaan Dana Desa minimal 1 kali dalam setahun (memuat nama, lokasi, besaran anggaran, dan sumber pendanaan)." },
+          { head: "Catatan Evaluasi Camat", body: "Pastikan kegiatan pada Raperdes APBDes selaras dengan rincian prioritas, mencantumkan skema PKTD bila relevan, dan memenuhi ketentuan publikasi." }
+        ]
+      }
+    ];
+
+    let activeBelanjaFilter = "Semua";
+    let activeSlideIndex = 0;
+    let isPresentMode = false;
+    let editingPlannedId = null;
+    let activeActivityFilter = "Semua";
+
+    const DEFAULT_CHECKLIST = [
+      { id: "c1", category: "Berkas Utama", label: "Surat Permohonan Evaluasi Raperdes APBDes / Perubahan APBDes", sub: "Ditujukan kepada bupati/wali kota melalui camat sesuai ketentuan daerah", checked: false },
+      { id: "c2", category: "Berkas Utama", label: "Rancangan Peraturan Desa (Raperdes) tentang APBDes / Perubahan APBDes", sub: "Memuat struktur pendapatan, belanja, dan pembiayaan beserta rinciannya", checked: false },
+      { id: "c3", category: "Perencanaan & Kesepakatan Desa", label: "Keputusan BPD dan Berita Acara Kesepakatan Bersama", sub: "Membuktikan rancangan telah dibahas dan disepakati bersama BPD", checked: false },
+      { id: "c4", category: "Perencanaan & Kesepakatan Desa", label: "RPJMDes / RPJMDes Perubahan yang berlaku", sub: "Acuan keselarasan arah pembangunan jangka menengah desa", checked: false },
+      { id: "c5", category: "Perencanaan & Kesepakatan Desa", label: "RKPDes / RKPDes Perubahan tahun berkenaan", sub: "Dasar kegiatan dan pagu indikatif pada tahun anggaran berjalan", checked: false },
+      { id: "c6", category: "Kewenangan & Pos Anggaran Khusus", label: "Perdes tentang Kewenangan Desa", sub: "Memastikan kegiatan masuk hak asal-usul atau kewenangan lokal berskala desa", checked: false },
+      { id: "c7", category: "Kewenangan & Pos Anggaran Khusus", label: "Dokumen pendukung penyertaan modal BUMDes (jika ada)", sub: "Aturan pendirian/pengelolaan BUMDes dan hasil uji kelayakan usaha", checked: false },
+      { id: "c8", category: "Kewenangan & Pos Anggaran Khusus", label: "Dokumen pendukung pos khusus lain (jika ada)", sub: "Misalnya aturan pembentukan dana cadangan atau regulasi terkait PADes", checked: false },
+      { id: "c9", category: "Pembanding Regulasi & Data Daerah", label: "Acuan pedoman penyusunan APBDes, transfer desa, dan standar biaya daerah", sub: "Menyesuaikan perbup/perwali tahun berjalan, pagu transfer, dan standar satuan harga", checked: false },
+      { id: "p1", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Kesesuaian Bidang Pembangunan Desa (4 Fokus Utama)", sub: "Kebutuhan dasar (stunting, kesehatan, ketahanan pangan, pengurangan beban warga miskin), sarana/prasarana & digitalisasi desa, ekonomi lokal (BUM Desa/wisata), serta SDA & lingkungan berkelanjutan", checked: false },
+      { id: "p2", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Kesesuaian Bidang Pemberdayaan Masyarakat (7 Fokus Utama)", sub: "Promosi kesehatan/Germas, partisipasi warga, kapasitas ekonomi produktif & kewirausahaan, seni/budaya, kesiapsiagaan bencana, ketahanan iklim, dan Pos Bantuan Hukum Desa bagi warga miskin", checked: false },
+      { id: "p3", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Penerapan PKTD (Upah 30%–50%) & Kepatuhan Larangan", sub: "Upah pekerja harian PKTD 30%–50% dari biaya kegiatan PKTD serta mematuhi ketentuan larangan dan pengecualian penggunaan Dana Desa", checked: false },
+      { id: "p4", category: "Kesesuaian Prioritas Permendes 11/2026", label: "Rencana Publikasi & Pelaporan Prioritas Dana Desa", sub: "Rencana publikasi penetapan dan pelaksanaan minimal 1 kali setahun (nama, lokasi, besaran anggaran, sumber pendanaan)", checked: false }
+    ];
+
+    const DEFAULT_KELOMPOK_BELANJA = [
+      { id: "k1", name: "Penyelenggaraan Pemerintahan Desa", amount: 0, maxPct: null },
+      { id: "k2", name: "Pelaksanaan Pembangunan Desa", amount: 0, maxPct: null },
+      { id: "k3", name: "Pembinaan Kemasyarakatan Desa", amount: 0, maxPct: null },
+      { id: "k4", name: "Pemberdayaan Masyarakat Desa", amount: 0, maxPct: null },
+      { id: "k5", name: "Belanja Tak Terduga / Keadaan Darurat atau Mendesak", amount: 0, maxPct: null }
+    ];
+
+    const DEFAULT_BELANJA = [
+      { id: "b1", title: "Kesesuaian dengan RKPDes dan RPJMDes", desc: "Kegiatan dan pagu belanja mengacu pada rencana kerja tahunan dan pembangunan jangka menengah.", status: "Belum Diperiksa", note: "" },
+      { id: "b2", title: "Kesesuaian dengan Kewenangan Desa", desc: "Kegiatan berada dalam hak asal-usul atau kewenangan lokal berskala desa.", status: "Belum Diperiksa", note: "" },
+      { id: "b3", title: "Proporsi dan Batasan Kelompok Belanja", desc: "Porsi antar-kelompok belanja mengikuti ketentuan batas atau proporsi regulasi.", status: "Belum Diperiksa", note: "" },
+      { id: "b4", title: "Kewajaran Belanja Pegawai / Penghasilan", desc: "Penghasilan tetap, tunjangan, dan belanja aparatur sesuai ketentuan transfer dan aturan resmi.", status: "Belum Diperiksa", note: "" },
+      { id: "b5", title: "Standar Biaya dan Aturan Peruntukan", desc: "Satuan harga selaras dengan standar biaya daerah dan dana peruntukan khusus tidak disalahgunakan.", status: "Belum Diperiksa", note: "" },
+      { id: "b6", title: "Kebutuhan Riil dan Tidak Tumpang Tindih", desc: "Kebutuhan masyarakat nyata dan tidak tumpang tindih dengan program atau anggaran lain.", status: "Belum Diperiksa", note: "" }
+    ];
+
+    function formatRupiah(num) {
+      return "Rp " + (Number(num) || 0).toLocaleString("id-ID");
+    }
+
+    function formatPct(num) {
+      return (Number(num) || 0).toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+    }
+
+    function formatScore(num) {
+      return (Number(num) || 0).toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+
+    function normalizeChecklist(list) {
+      const existingMap = new Map(Array.isArray(list) ? list.map(item => [item.id, item]) : []);
+      return DEFAULT_CHECKLIST.map(def => {
+        const prev = existingMap.get(def.id);
+        return {
+          ...def,
+          checked: prev ? Boolean(prev.checked) : false
+        };
+      });
+    }
+
+    function normalizeSdgs(list) {
+      const existingMap = new Map(Array.isArray(list) ? list.map(item => [item.id, item]) : []);
+      return DEFAULT_18_SDGS.map(def => {
+        const prev = existingMap.get(def.id);
+        const hasScore = prev && prev.score !== null && prev.score !== undefined && prev.score !== "" && !Number.isNaN(Number(prev.score));
+        const dir = prev && (prev.calcDir === "up" || prev.calcDir === "down") ? prev.calcDir : def.defaultDir;
+        const boundVal = prev && prev.calcBound !== undefined && prev.calcBound !== "" && !Number.isNaN(Number(prev.calcBound))
+          ? Number(prev.calcBound)
+          : def.defaultWorst;
+
+        let targetVal = def.defaultTarget;
+        if (prev && prev.calcTarget !== undefined && prev.calcTarget !== "" && !Number.isNaN(Number(prev.calcTarget))) {
+          const parsedTarget = Number(prev.calcTarget);
+          const isLegacySdgs5Default = def.id === "s5" && parsedTarget === 100 && (prev.calcActual === null || prev.calcActual === undefined);
+          targetVal = isLegacySdgs5Default ? def.defaultTarget : parsedTarget;
+        }
+
+        const actualVal = prev && prev.calcActual !== undefined && prev.calcActual !== "" && !Number.isNaN(Number(prev.calcActual))
+          ? Number(prev.calcActual)
+          : null;
+
+        return {
+          ...def,
+          score: hasScore ? Math.max(0, Math.min(100, Number(prev.score))) : null,
+          status: prev && SDGS_STATUS_OPTIONS.includes(prev.status) ? prev.status : "Belum Terisi",
+          note: prev && typeof prev.note === "string" ? prev.note : "",
+          calcDir: dir,
+          calcBound: boundVal,
+          calcTarget: targetVal,
+          calcActual: actualVal
+        };
+      });
+    }
+
+    function normalizePlannedActivities(list) {
+      if (!Array.isArray(list)) return [];
+      return list.map((item, idx) => {
+        const score = Number(item.score) || 0;
+        const hasPrimary = Boolean(item.primarySdgs);
+        const statusInfo = getActStatusInfo(score, hasPrimary);
+        return {
+          id: item.id || ("act-" + idx + "-" + Date.now()),
+          title: typeof item.title === "string" ? item.title : "Kegiatan Tanpa Judul",
+          substance: typeof item.substance === "string" ? item.substance : "",
+          targetGroup: typeof item.targetGroup === "string" ? item.targetGroup : "",
+          primarySdgs: item.primarySdgs ? Number(item.primarySdgs) : 1,
+          secondarySdgs: item.secondarySdgs ? Number(item.secondarySdgs) : null,
+          pagu: Number(item.pagu) || 0,
+          baseline: typeof item.baseline === "string" ? item.baseline : "",
+          indicatorTarget: typeof item.indicatorTarget === "string" ? item.indicatorTarget : "",
+          notes: typeof item.notes === "string" ? item.notes : "",
+          criteria: {
+            crit1: Boolean(item.criteria && item.criteria.crit1),
+            crit2: Boolean(item.criteria && item.criteria.crit2),
+            crit3: Boolean(item.criteria && item.criteria.crit3),
+            crit4: Boolean(item.criteria && item.criteria.crit4),
+            crit5: Boolean(item.criteria && item.criteria.crit5)
+          },
+          score,
+          statusLabel: statusInfo.label
+        };
+      });
+    }
+
+    function getActivitiesSummary(desa) {
+      const list = normalizePlannedActivities(desa.plannedActivities);
+      const total = list.length;
+      const strong = list.filter(x => x.score >= 75).length;
+      const avg = total > 0 ? list.reduce((acc, x) => acc + (Number(x.score) || 0), 0) / total : 0;
+      return { list, total, strong, avg };
+    }
+
+    function computeSdgsCalcScore(item) {
+      if (item.calcActual === null || item.calcActual === undefined || Number.isNaN(Number(item.calcActual))) {
+        return null;
+      }
+      const actual = Number(item.calcActual);
+      const target = Number(item.calcTarget) || 0;
+      const bound = Number(item.calcBound) || 0;
+
+      if (item.calcDir === "down") {
+        if (actual <= target) return 100;
+        const denom = bound - target;
+        if (denom <= 0) return actual <= target ? 100 : 0;
+        const raw = ((bound - actual) / denom) * 100;
+        return Math.round(Math.max(0, Math.min(100, raw)) * 10) / 10;
+      } else {
+        if (actual >= target) return 100;
+        const denom = target - bound;
+        if (denom <= 0) return actual >= target ? 100 : 0;
+        const raw = ((actual - bound) / denom) * 100;
+        return Math.round(Math.max(0, Math.min(100, raw)) * 10) / 10;
+      }
+    }
+
+    function getSdgsSummary(desa) {
+      const list = normalizeSdgs(desa.sdgs);
+      const scored = list.filter(x => x.score !== null && x.score !== undefined && !Number.isNaN(Number(x.score)));
+      const filled = list.filter(x => x.status !== "Belum Terisi" || (x.score !== null && x.score !== undefined));
+      const sumScore = scored.reduce((acc, x) => acc + Number(x.score), 0);
+      const avg = scored.length > 0 ? sumScore / scored.length : 0;
+      const terpenuhi = list.filter(x => x.status === "Terpenuhi").length;
+      const perluPerhatian = list.filter(x => x.status === "Perlu Perhatian").length;
+      return {
+        list,
+        avg,
+        scoredCount: scored.length,
+        filledCount: filled.length,
+        total: list.length,
+        terpenuhi,
+        perluPerhatian
+      };
+    }
+
+    function makeDesaTemplate(name) {
+      return {
+        name,
+        tahun: 2026,
+        jenis: "Raperdes APBDes",
+        tanggalTerima: "",
+        status: "Dalam Pemeriksaan",
+        namaCamat: "",
+        nomorCatatan: "",
+        catatanUmum: "",
+        tindakLanjut: "",
+        checklist: DEFAULT_CHECKLIST.map(item => ({ ...item })),
+        kelompokBelanja: DEFAULT_KELOMPOK_BELANJA.map(item => ({ ...item })),
+        belanja: DEFAULT_BELANJA.map(item => ({ ...item })),
+        sdgs: normalizeSdgs([]),
+        plannedActivities: []
+      };
+    }
+
+    function createInitialSirampogState() {
+      const desas = {};
+      DESA_SIRAMPOG.forEach((name, idx) => {
+        desas["sirampog-" + (idx + 1)] = makeDesaTemplate(name);
+      });
+      return { activeId: "sirampog-1", desas };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("evaluasi_apbdes_sirampog_v8");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.desas && Object.keys(parsed.desas).length > 0) {
+            Object.values(parsed.desas).forEach(d => {
+              d.checklist = normalizeChecklist(d.checklist);
+              d.sdgs = normalizeSdgs(d.sdgs);
+              d.plannedActivities = normalizePlannedActivities(d.plannedActivities);
+              if (!Array.isArray(d.kelompokBelanja)) {
+                d.kelompokBelanja = DEFAULT_KELOMPOK_BELANJA.map(item => ({ ...item }));
+              }
+            });
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return createInitialSirampogState();
+    }
+
+    let state = loadState();
+    let saveTimer = null;
+
+    function saveState() {
+      // Tetap simpan ke browser sebagai cadangan cepat (offline fallback)
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+
+      const ind = document.getElementById("saveIndicator");
+      if (ind) ind.textContent = "Menyimpan ke Google Sheet...";
+
+      // Debounce: tunggu 1 detik setelah user berhenti mengetik sebelum kirim ke Sheet
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveToGoogleSheet(false);
+      }, 1000);
+    }
+
+    async function saveToGoogleSheet(showAlert = false) {
+      const ind = document.getElementById("saveIndicator");
+      if (!SHEET_API_URL || SHEET_API_URL.includes("GANTI_DENGAN_ID_ANDA")) {
+        if (ind) ind.textContent = "URL Sheet belum diisi (tersimpan di browser)";
+        return;
+      }
+
+      try {
+        // Menggunakan Content-Type text/plain agar terhindar dari blokir CORS Apps Script
+        const res = await fetch(SHEET_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(state)
+        });
+        const json = await res.json();
+        if (json.status === "ok") {
+          if (ind) ind.textContent = "Tersimpan di Google Sheet ✓";
+          if (showAlert) alert("Data berhasil disimpan ke Google Sheet!");
+        } else {
+          throw new Error(json.message || "Gagal menyimpan");
+        }
+      } catch (err) {
+        if (ind) ind.textContent = "Gagal sync ke Sheet (tersimpan lokal)";
+        console.error("Gagal simpan ke Sheet:", err);
+        if (showAlert) alert("Gagal menyimpan ke Google Sheet: " + err.message);
+      }
+    }
+
+    async function loadFromGoogleSheet(showAlert = false) {
+      const ind = document.getElementById("saveIndicator");
+      if (!SHEET_API_URL || SHEET_API_URL.includes("GANTI_DENGAN_ID_ANDA")) {
+        if (ind) ind.textContent = "URL Sheet belum diisi";
+        return;
+      }
+
+      if (ind) ind.textContent = "Mengambil data dari Google Sheet...";
+      try {
+        const res = await fetch(SHEET_API_URL);
+        const parsed = await res.json();
+        if (parsed && parsed.desas && Object.keys(parsed.desas).length > 0) {
+          Object.values(parsed.desas).forEach(d => {
+            d.checklist = normalizeChecklist(d.checklist);
+            d.sdgs = normalizeSdgs(d.sdgs);
+            d.plannedActivities = normalizePlannedActivities(d.plannedActivities);
+            if (!Array.isArray(d.kelompokBelanja)) {
+              d.kelompokBelanja = DEFAULT_KELOMPOK_BELANJA.map(item => ({ ...item }));
+            }
+          });
+          state = parsed;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          if (ind) ind.textContent = "Data sinkron dengan Google Sheet ✓";
+          if (showAlert) alert("Data berhasil dimuat dari Google Sheet!");
+        } else {
+          if (ind) ind.textContent = "Sheet masih kosong (pakai data lokal)";
+        }
+      } catch (err) {
+        if (ind) ind.textContent = "Gagal memuat dari Sheet (pakai data lokal)";
+        console.error("Gagal muat dari Sheet:", err);
+        if (showAlert) alert("Gagal memuat dari Google Sheet: " + err.message);
+      }
+    }
+
+    function currentDesa() {
+      if (!state.desas[state.activeId]) {
+        const keys = Object.keys(state.desas);
+        state.activeId = keys[0];
+      }
+      const d = state.desas[state.activeId];
+      d.checklist = normalizeChecklist(d.checklist);
+      d.sdgs = normalizeSdgs(d.sdgs);
+      d.plannedActivities = normalizePlannedActivities(d.plannedActivities);
+      if (!Array.isArray(d.kelompokBelanja)) {
+        d.kelompokBelanja = DEFAULT_KELOMPOK_BELANJA.map(item => ({ ...item }));
+      }
+      return d;
+    }
+
+    function getTotalKelompokBelanja(desa) {
+      if (!Array.isArray(desa.kelompokBelanja)) return 0;
+      return desa.kelompokBelanja.reduce((sum, k) => sum + (Number(k.amount) || 0), 0);
+    }
+
+    function getPelanggaranBatas(desa) {
+      const total = getTotalKelompokBelanja(desa);
+      const list = [];
+      if (!Array.isArray(desa.kelompokBelanja)) return list;
+      desa.kelompokBelanja.forEach(k => {
+        const hasMax = k.maxPct !== null && k.maxPct !== undefined && k.maxPct !== "" && !Number.isNaN(Number(k.maxPct));
+        if (!hasMax) return;
+        const maxVal = Number(k.maxPct);
+        const pct = total > 0 ? ((Number(k.amount) || 0) / total) * 100 : 0;
+        if (pct - maxVal > 1e-9) {
+          list.push({
+            name: k.name,
+            pct,
+            maxPct: maxVal,
+            excess: pct - maxVal
+          });
+        }
+      });
+      return list;
+    }
+
+    function openTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "panel-" + tabName);
+      });
+      renderAll();
+    }
+
+    function setSlide(idx) {
+      const total = PAPARAN_SLIDES.length;
+      activeSlideIndex = ((idx % total) + total) % total;
+      renderPaparan();
+    }
+
+    function prevSlide() {
+      setSlide(activeSlideIndex - 1);
+    }
+
+    function nextSlide() {
+      setSlide(activeSlideIndex + 1);
+    }
+
+    function togglePresentMode() {
+      isPresentMode = !isPresentMode;
+      document.body.classList.toggle("present-mode", isPresentMode);
+      renderPaparan();
+    }
+
+    function renderPaparan() {
+      const bar = document.getElementById("paparanSelectorBar");
+      const container = document.getElementById("paparanSlideContainer");
+      const counter = document.getElementById("slideCounter");
+      const btnPresent = document.getElementById("btnPresentMode");
+
+      if (btnPresent) {
+        btnPresent.textContent = isPresentMode ? "Keluar Mode Presentasi" : "Mode Presentasi";
+      }
+
+      bar.innerHTML = "";
+      PAPARAN_SLIDES.forEach((sl, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "filter-btn" + (idx === activeSlideIndex ? " active" : "");
+        b.textContent = sl.shortLabel;
+        b.onclick = () => setSlide(idx);
+        bar.appendChild(b);
+      });
+
+      const current = PAPARAN_SLIDES[activeSlideIndex];
+      counter.textContent = `${activeSlideIndex + 1} / ${PAPARAN_SLIDES.length}`;
+
+      container.innerHTML = `
+        <div class="slide-card">
+          <div class="slide-header">
+            <span class="badge badge-info">${current.tag}</span>
+            <div class="no-print" style="display:flex;gap:8px;align-items:center;">
+              <button type="button" class="btn-sm filter-btn" onclick="prevSlide()">← Prev</button>
+              <button type="button" class="btn-sm filter-btn" onclick="nextSlide()">Next →</button>
+              ${isPresentMode ? `<button type="button" class="btn-sm btn-primary" onclick="togglePresentMode()">Tutup Presentasi</button>` : ""}
+            </div>
+          </div>
+          <h3 class="slide-title">${current.title}</h3>
+          <p style="margin:0 0 8px;">${current.summary}</p>
+          <div class="point-grid">
+            ${current.points.map(pt => `
+              <div class="point-box">
+                <strong>${pt.head}</strong>
+                <div>${pt.body}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDesaSelect() {
+      const sel = document.getElementById("desaSelect");
+      sel.innerHTML = "";
+      Object.entries(state.desas).forEach(([id, desa]) => {
+        const opt = document.createElement("option");
+        opt.value = id;
+        opt.textContent = desa.name;
+        if (id === state.activeId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function switchDesa(id) {
+      state.activeId = id;
+      editingPlannedId = null;
+      saveState();
+      renderAll();
+    }
+
+    function resetCurrentDesa() {
+      const d = currentDesa();
+      if (!confirm(`Reset seluruh isian evaluasi untuk ${d.name}?`)) return;
+      state.desas[state.activeId] = makeDesaTemplate(d.name);
+      editingPlannedId = null;
+      saveState();
+      renderAll();
+    }
+
+    function updateMeta() {
+      const d = currentDesa();
+      d.tahun = Number(document.getElementById("tahunAnggaran").value) || 2026;
+      d.jenis = document.getElementById("jenisRaperdes").value;
+      d.tanggalTerima = document.getElementById("tanggalTerima").value;
+      d.status = document.getElementById("statusEvaluasi").value;
+      d.namaCamat = document.getElementById("namaCamat").value;
+      d.nomorCatatan = document.getElementById("nomorCatatan").value;
+      d.catatanUmum = document.getElementById("catatanUmum").value;
+      d.tindakLanjut = document.getElementById("tindakLanjut").value;
+      saveState();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function toggleCheck(id) {
+      const d = currentDesa();
+      const item = d.checklist.find(x => x.id === id);
+      if (item) item.checked = !item.checked;
+      saveState();
+      renderChecklist();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function updateKelompokAmount(id, val) {
+      const d = currentDesa();
+      const item = d.kelompokBelanja.find(x => x.id === id);
+      if (item) {
+        item.amount = Math.max(0, Number(val) || 0);
+      }
+      saveState();
+      renderSimulasi();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function updateKelompokMaxPct(id, val) {
+      const d = currentDesa();
+      const item = d.kelompokBelanja.find(x => x.id === id);
+      if (item) {
+        item.maxPct = val === "" ? null : Math.max(0, Number(val));
+      }
+      saveState();
+      renderSimulasi();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function renderSimulasi() {
+      const d = currentDesa();
+      const tbody = document.getElementById("simulasiBody");
+      const alertBox = document.getElementById("peringatanBatasContainer");
+      const total = getTotalKelompokBelanja(d);
+      tbody.innerHTML = "";
+
+      let sumBatas = 0;
+      let hasBatas = false;
+
+      d.kelompokBelanja.forEach(k => {
+        const amt = Number(k.amount) || 0;
+        const pct = total > 0 ? (amt / total) * 100 : 0;
+        const hasMax = k.maxPct !== null && k.maxPct !== undefined && k.maxPct !== "" && !Number.isNaN(Number(k.maxPct));
+        const maxVal = hasMax ? Number(k.maxPct) : null;
+        if (hasMax) {
+          sumBatas += maxVal;
+          hasBatas = true;
+        }
+
+        const isOver = hasMax && (pct - maxVal > 1e-9);
+        const diff = hasMax ? pct - maxVal : null;
+        const diffText = diff === null ? "-" : (diff > 0 ? "+" : "") + formatPct(diff);
+
+        let statusHtml = `<span class="muted">Tidak Ada Batas</span>`;
+        if (isOver) {
+          statusHtml = `<span class="badge badge-bad">Melewati Batas</span>`;
+        } else if (hasMax) {
+          statusHtml = `<span class="badge badge-ok">Dalam Batas</span>`;
+        }
+
+        const tr = document.createElement("tr");
+        if (isOver) tr.className = "row-over";
+        tr.innerHTML = `
+          <td>
+            <strong>${k.name}</strong>
+            <div class="mini-bar"><div class="mini-fill ${isOver ? "over" : ""}" style="width:${Math.min(100, pct)}%"></div></div>
+          </td>
+          <td>
+            <input type="number" min="0" step="1000" class="num-input" value="${amt}" onchange="updateKelompokAmount('${k.id}', this.value)" />
+          </td>
+          <td><strong>${formatPct(pct)}</strong></td>
+          <td>
+            <input type="number" min="0" max="100" step="0.1" placeholder="-" class="pct-input" value="${hasMax ? maxVal : ""}" onchange="updateKelompokMaxPct('${k.id}', this.value)" />
+          </td>
+          <td><strong>${diffText}</strong></td>
+          <td>${statusHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const pelanggaran = getPelanggaranBatas(d);
+      document.getElementById("simTotalNominal").textContent = formatRupiah(total);
+      document.getElementById("simTotalPct").textContent = total > 0 ? "100,0%" : "0,0%";
+      document.getElementById("simTotalBatas").textContent = hasBatas ? formatPct(sumBatas) : "-";
+      document.getElementById("simStatusSummary").textContent = pelanggaran.length > 0
+        ? `${pelanggaran.length} peringatan`
+        : "Aman";
+
+      if (pelanggaran.length > 0) {
+        alertBox.innerHTML = `
+          <div class="alert-box">
+            <strong>Peringatan Otomatis: Persentase Melewati Batas yang Diinput</strong>
+            <ul>
+              ${pelanggaran.map(p => `<li><strong>${p.name}</strong>: porsi aktual <strong>${formatPct(p.pct)}</strong> melebihi batas <strong>${formatPct(p.maxPct)}</strong> (kelebihan <strong>+${formatPct(p.excess)}</strong>).</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      } else if (hasBatas && total > 0) {
+        alertBox.innerHTML = `
+          <div class="ok-box">
+            Seluruh kelompok belanja dengan batas terinput berada di dalam atau tepat pada batas yang ditetapkan.
+          </div>
+        `;
+      } else {
+        alertBox.innerHTML = "";
+      }
+    }
+
+    function setBelanjaFilter(filterName) {
+      activeBelanjaFilter = filterName;
+      renderBelanja();
+    }
+
+    function setBelanjaStatus(id, status) {
+      const d = currentDesa();
+      const item = d.belanja.find(x => x.id === id);
+      if (item) item.status = status;
+      saveState();
+      renderBelanja();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function setBelanjaNote(id, note) {
+      const d = currentDesa();
+      const item = d.belanja.find(x => x.id === id);
+      if (item) item.note = note;
+      saveState();
+      renderRekap();
+    }
+
+    function updateSdgsScore(id, val) {
+      const d = currentDesa();
+      const item = d.sdgs.find(x => x.id === id);
+      if (!item) return;
+      if (val === "") {
+        item.score = null;
+      } else {
+        const num = Math.max(0, Math.min(100, Number(val) || 0));
+        item.score = num;
+        if (item.status === "Belum Terisi") {
+          item.status = num >= 75 ? "Terpenuhi" : (num >= 50 ? "Cukup" : "Perlu Perhatian");
+        }
+      }
+      saveState();
+      renderSdgs();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function updateSdgsStatus(id, status) {
+      const d = currentDesa();
+      const item = d.sdgs.find(x => x.id === id);
+      if (item) item.status = status;
+      saveState();
+      renderSdgs();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function updateSdgsNote(id, note) {
+      const d = currentDesa();
+      const item = d.sdgs.find(x => x.id === id);
+      if (item) item.note = note;
+      saveState();
+      renderRekap();
+    }
+
+    function updateSdgsCalcField(id, field, val) {
+      const d = currentDesa();
+      const item = d.sdgs.find(x => x.id === id);
+      if (!item) return;
+      if (field === "calcDir") {
+        item.calcDir = val === "up" ? "up" : "down";
+      } else if (field === "calcActual") {
+        item.calcActual = val === "" ? null : Number(val);
+      } else if (field === "calcBound") {
+        item.calcBound = val === "" ? 0 : Number(val);
+      } else if (field === "calcTarget") {
+        item.calcTarget = val === "" ? 0 : Number(val);
+      }
+      saveState();
+      renderSdgs();
+    }
+
+    function applySdgsCalc(id) {
+      const d = currentDesa();
+      const item = d.sdgs.find(x => x.id === id);
+      if (!item) return;
+      const calcScore = computeSdgsCalcScore(item);
+      if (calcScore === null) return;
+      item.score = calcScore;
+      item.status = calcScore >= 75 ? "Terpenuhi" : (calcScore >= 50 ? "Cukup" : "Perlu Perhatian");
+      saveState();
+      renderSdgs();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function sdgsBadgeClass(status) {
+      if (status === "Terpenuhi") return "badge badge-ok";
+      if (status === "Cukup") return "badge badge-info";
+      if (status === "Perlu Perhatian") return "badge badge-warn";
+      return "badge";
+    }
+
+    function renderSdgs() {
+      const d = currentDesa();
+      const sum = getSdgsSummary(d);
+      document.getElementById("sdgsDesaLabel").textContent = d.name;
+      document.getElementById("sdgsTabAvg").textContent = formatScore(sum.avg);
+      document.getElementById("sdgsTabCount").textContent = `${sum.scoredCount} dari ${sum.total} tujuan bernilai`;
+      document.getElementById("sdgsTabTerpenuhi").textContent = `${sum.terpenuhi}/${sum.total}`;
+      document.getElementById("sdgsTabPerluPerhatian").textContent = `${sum.perluPerhatian} perlu perhatian`;
+
+      const progPct = sum.total > 0 ? Math.round((sum.filledCount / sum.total) * 100) : 0;
+      document.getElementById("sdgsTabPct").textContent = `${progPct}%`;
+      document.getElementById("barSdgsFill").style.width = `${progPct}%`;
+
+      const tbody = document.getElementById("sdgsTableBody");
+      tbody.innerHTML = "";
+
+      sum.list.forEach((item, idx) => {
+        const hasScore = item.score !== null && item.score !== undefined && !Number.isNaN(Number(item.score));
+        const previewScore = computeSdgsCalcScore(item);
+        const boundLabel = item.calcDir === "down" ? "Batas Atas" : "Batas Bawah";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>
+            <strong>${item.code}:</strong> ${item.name}
+            <div class="baku-note"><strong>Indikator Baku:</strong> ${item.standardIndicator}</div>
+            <div class="calc-box no-print">
+              <div class="calc-grid">
+                <label>
+                  Arah
+                  <select class="calc-select" onchange="updateSdgsCalcField('${item.id}', 'calcDir', this.value)">
+                    <option value="down" ${item.calcDir === "down" ? "selected" : ""}>Menurun (makin kecil makin baik)</option>
+                    <option value="up" ${item.calcDir === "up" ? "selected" : ""}>Meningkat (makin besar makin baik)</option>
+                  </select>
+                </label>
+                <label>
+                  Aktual
+                  <input type="number" step="0.1" placeholder="-" class="calc-input" value="${item.calcActual !== null && item.calcActual !== undefined ? item.calcActual : ""}" onchange="updateSdgsCalcField('${item.id}', 'calcActual', this.value)" />
+                </label>
+                <label>
+                  ${boundLabel}
+                  <input type="number" step="0.1" class="calc-input" value="${item.calcBound}" onchange="updateSdgsCalcField('${item.id}', 'calcBound', this.value)" />
+                </label>
+                <label>
+                  Target
+                  <input type="number" step="0.1" class="calc-input" value="${item.calcTarget}" onchange="updateSdgsCalcField('${item.id}', 'calcTarget', this.value)" />
+                </label>
+                <div style="display:flex;align-items:flex-end;gap:6px;">
+                  <button type="button" class="btn-sm btn-primary" onclick="applySdgsCalc('${item.id}')">Terapkan Skor</button>
+                  <span class="muted">Hasil: <strong>${previewScore !== null ? formatScore(previewScore) : "-"}</strong></span>
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <input type="number" min="0" max="100" step="0.5" placeholder="-" class="score-input" value="${hasScore ? item.score : ""}" onchange="updateSdgsScore('${item.id}', this.value)" />
+          </td>
+          <td>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <span class="${sdgsBadgeClass(item.status)}">${item.status}</span>
+              <select onchange="updateSdgsStatus('${item.id}', this.value)">
+                ${SDGS_STATUS_OPTIONS.map(st => `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+          </td>
+          <td>
+            <input type="text" style="width:100%" placeholder="Catatan kegiatan / program / indikator..." value="${item.note.replace(/"/g, "&quot;")}" onchange="updateSdgsNote('${item.id}', this.value)" />
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function populateActivitySdgsSelects() {
+      const prim = document.getElementById("actPrimarySdgs");
+      const sec = document.getElementById("actSecondarySdgs");
+      if (!prim || !sec) return;
+
+      const curPrim = prim.value;
+      const curSec = sec.value;
+
+      prim.innerHTML = `<option value="">-- Pilih SDGs Utama --</option>`;
+      sec.innerHTML = `<option value="">-- Tidak ada / Opsional --</option>`;
+
+      DEFAULT_18_SDGS.forEach((item, idx) => {
+        const num = idx + 1;
+        const opt1 = document.createElement("option");
+        opt1.value = String(num);
+        opt1.textContent = `${num}. ${item.code} — ${item.name}`;
+        prim.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = String(num);
+        opt2.textContent = `${num}. ${item.code} — ${item.name}`;
+        sec.appendChild(opt2);
+      });
+
+      if (curPrim) prim.value = curPrim;
+      if (curSec) sec.value = curSec;
+    }
+
+    function getActRecommendation() {
+      const sub = document.getElementById("actSubstance").value;
+      const tgt = document.getElementById("actTargetGroup").value;
+      const mapped = sub ? SUBSTANCE_TO_SDGS[sub] : null;
+      const targetList = tgt ? (TARGET_HINTS[tgt] || []) : [];
+
+      return {
+        recommendedSdgs: mapped ? mapped.sdgs : null,
+        recommendedLabel: mapped ? mapped.label : null,
+        reason: mapped ? mapped.reason : null,
+        targetMatchesRecommended: mapped && targetList.length > 0 ? targetList.includes(mapped.sdgs) : null
+      };
+    }
+
+    function onActSubstanceOrTargetChange() {
+      const rec = getActRecommendation();
+      const primSelect = document.getElementById("actPrimarySdgs");
+      if (rec.recommendedSdgs && !primSelect.value) {
+        primSelect.value = String(rec.recommendedSdgs);
+      }
+      updateActivityLiveEval();
+    }
+
+    function calculateActFormScore() {
+      const c1 = document.getElementById("actCrit1").checked ? 25 : 0;
+      const c2 = document.getElementById("actCrit2").checked ? 20 : 0;
+      const c3 = document.getElementById("actCrit3").checked ? 20 : 0;
+      const c4 = document.getElementById("actCrit4").checked ? 15 : 0;
+      const c5 = document.getElementById("actCrit5").checked ? 20 : 0;
+      return c1 + c2 + c3 + c4 + c5;
+    }
+
+    function getActStatusInfo(score, hasPrimarySdgs) {
+      if (!hasPrimarySdgs) {
+        return { label: "Belum Diklaim", badgeClass: "badge badge-info" };
+      }
+      if (score >= 75) {
+        return { label: "Terarah Kuat", badgeClass: "badge badge-ok" };
+      }
+      if (score >= 50) {
+        return { label: "Perlu Dipertajam", badgeClass: "badge badge-warn" };
+      }
+      return { label: "Perlu Revisi Klaim", badgeClass: "badge badge-bad" };
+    }
+
+    function updateActivityLiveEval() {
+      const primaryVal = document.getElementById("actPrimarySdgs").value;
+      const secondaryVal = document.getElementById("actSecondarySdgs").value;
+      const rec = getActRecommendation();
+      const score = calculateActFormScore();
+      const status = getActStatusInfo(score, Boolean(primaryVal));
+
+      const recBox = document.getElementById("actRecommendationBox");
+      if (rec.recommendedSdgs) {
+        const targetNote = rec.targetMatchesRecommended === false
+          ? ` <em>Catatan: kombinasi penerima manfaat yang dipilih jarang dipasangkan dengan ${rec.recommendedLabel}—pastikan sasaran benar-benar tepat.</em>`
+          : "";
+        recBox.innerHTML = `
+          <strong>Saran Kandidat SDGs Utama:</strong> ${rec.recommendedLabel}<br />
+          <span>${rec.reason}</span>${targetNote}
+        `;
+      } else {
+        recBox.innerHTML = `
+          <strong>Saran Otomatis:</strong> Pilih <em>Substansi Kegiatan</em> dan <em>Penerima Manfaat</em> untuk mendapatkan rekomendasi kandidat SDGs Utama.
+        `;
+      }
+
+      document.getElementById("actLiveScoreText").textContent = `${score} / 100`;
+      document.getElementById("actLiveProgressBar").style.width = `${score}%`;
+
+      const badgeEl = document.getElementById("actLiveStatusBadge");
+      badgeEl.className = status.badgeClass;
+      badgeEl.textContent = status.label;
+
+      const primObj = primaryVal ? DEFAULT_18_SDGS[Number(primaryVal) - 1] : null;
+      const secObj = secondaryVal ? DEFAULT_18_SDGS[Number(secondaryVal) - 1] : null;
+      document.getElementById("actLiveSdgsSummary").textContent = primObj
+        ? `SDGs Utama: ${primObj.code} (${primObj.name})${secObj ? ` • Pendukung: ${secObj.code}` : ""}`
+        : "SDGs Utama: Belum dipilih";
+
+      const warnBox = document.getElementById("actMismatchWarningBox");
+      if (primaryVal && rec.recommendedSdgs && Number(primaryVal) !== rec.recommendedSdgs) {
+        warnBox.innerHTML = `
+          <div class="warn-box">
+            <strong>Perhatian Keselarasan Klaim:</strong> Substansi kegiatan mengarah ke <strong>${rec.recommendedLabel}</strong>, tetapi SDGs Utama yang dipilih adalah <strong>SDGs ${primaryVal}</strong>. Pastikan ada alasan data dan indikator hasil yang kuat jika tetap memakai pilihan tersebut.
+          </div>
+        `;
+      } else {
+        warnBox.innerHTML = "";
+      }
+
+      const missing = [];
+      if (!document.getElementById("actBaseline").value.trim()) missing.push("Isi data dasar (*baseline*) kondisi desa.");
+      if (!document.getElementById("actIndicatorTarget").value.trim()) missing.push("Tuliskan indikator hasil dan target perubahan yang terukur.");
+      if (!document.getElementById("actCrit1").checked || !document.getElementById("actCrit5").checked) {
+        missing.push("Pastikan kriteria data masalah (*25 poin*) dan indikator target terukur (*20 poin*) terpenuhi.");
+      }
+
+      const guidanceEl = document.getElementById("actLiveGuidanceList");
+      if (missing.length === 0 && score >= 75) {
+        guidanceEl.innerHTML = `<div>Rancangan kegiatan sudah memenuhi dasar data, sasaran, dan target ukur untuk diarahkan ke <strong>SDGs ${primaryVal}</strong>.</div>`;
+      } else {
+        guidanceEl.innerHTML = `<div><strong>Saran penyempurnaan:</strong><ul style="margin:6px 0 0;padding-left:18px;">${missing.map(m => `<li>${m}</li>`).join("")}</ul></div>`;
+      }
+    }
+
+    function clearPlannedActivityForm() {
+      editingPlannedId = null;
+      document.getElementById("actTitle").value = "";
+      document.getElementById("actSubstance").value = "";
+      document.getElementById("actTargetGroup").value = "";
+      document.getElementById("actPrimarySdgs").value = "";
+      document.getElementById("actSecondarySdgs").value = "";
+      document.getElementById("actPagu").value = "";
+      document.getElementById("actBaseline").value = "";
+      document.getElementById("actIndicatorTarget").value = "";
+      document.getElementById("actNotes").value = "";
+      ["actCrit1", "actCrit2", "actCrit3", "actCrit4", "actCrit5"].forEach(id => {
+        document.getElementById(id).checked = false;
+      });
+      document.getElementById("btnSavePlannedActivity").textContent = "Simpan Kegiatan Desa";
+      updateActivityLiveEval();
+    }
+
+    function savePlannedActivity() {
+      const title = document.getElementById("actTitle").value.trim();
+      const primaryVal = document.getElementById("actPrimarySdgs").value;
+
+      if (!title) {
+        alert("Nama / judul rancangan kegiatan wajib diisi.");
+        return;
+      }
+      if (!primaryVal) {
+        alert("Pilih SDGs Desa Utama sebelum menyimpan rancangan kegiatan.");
+        return;
+      }
+
+      const d = currentDesa();
+      const score = calculateActFormScore();
+      const status = getActStatusInfo(score, true);
+
+      const record = {
+        id: editingPlannedId || ("act-" + Date.now()),
+        title,
+        substance: document.getElementById("actSubstance").value,
+        targetGroup: document.getElementById("actTargetGroup").value,
+        primarySdgs: Number(primaryVal),
+        secondarySdgs: document.getElementById("actSecondarySdgs").value ? Number(document.getElementById("actSecondarySdgs").value) : null,
+        pagu: Number(document.getElementById("actPagu").value) || 0,
+        baseline: document.getElementById("actBaseline").value.trim(),
+        indicatorTarget: document.getElementById("actIndicatorTarget").value.trim(),
+        notes: document.getElementById("actNotes").value.trim(),
+        criteria: {
+          crit1: document.getElementById("actCrit1").checked,
+          crit2: document.getElementById("actCrit2").checked,
+          crit3: document.getElementById("actCrit3").checked,
+          crit4: document.getElementById("actCrit4").checked,
+          crit5: document.getElementById("actCrit5").checked
+        },
+        score,
+        statusLabel: status.label
+      };
+
+      if (editingPlannedId) {
+        d.plannedActivities = d.plannedActivities.map(x => (x.id === editingPlannedId ? record : x));
+      } else {
+        d.plannedActivities.unshift(record);
+      }
+
+      saveState();
+      clearPlannedActivityForm();
+      renderPlannedActivities();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function editPlannedActivity(id) {
+      const d = currentDesa();
+      const item = d.plannedActivities.find(x => x.id === id);
+      if (!item) return;
+
+      editingPlannedId = item.id;
+      document.getElementById("actTitle").value = item.title || "";
+      document.getElementById("actSubstance").value = item.substance || "";
+      document.getElementById("actTargetGroup").value = item.targetGroup || "";
+      document.getElementById("actPrimarySdgs").value = item.primarySdgs ? String(item.primarySdgs) : "";
+      document.getElementById("actSecondarySdgs").value = item.secondarySdgs ? String(item.secondarySdgs) : "";
+      document.getElementById("actPagu").value = item.pagu || "";
+      document.getElementById("actBaseline").value = item.baseline || "";
+      document.getElementById("actIndicatorTarget").value = item.indicatorTarget || "";
+      document.getElementById("actNotes").value = item.notes || "";
+
+      ["actCrit1", "actCrit2", "actCrit3", "actCrit4", "actCrit5"].forEach((elId, idx) => {
+        const key = "crit" + (idx + 1);
+        document.getElementById(elId).checked = Boolean(item.criteria && item.criteria[key]);
+      });
+
+      document.getElementById("btnSavePlannedActivity").textContent = "Perbarui Kegiatan Desa";
+      updateActivityLiveEval();
+    }
+
+    function deletePlannedActivity(id) {
+      const d = currentDesa();
+      d.plannedActivities = d.plannedActivities.filter(x => x.id !== id);
+      if (editingPlannedId === id) {
+        clearPlannedActivityForm();
+      }
+      saveState();
+      renderPlannedActivities();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderRekap();
+    }
+
+    function setActFilter(name) {
+      activeActivityFilter = name;
+      renderPlannedActivities();
+    }
+
+    function renderPlannedActivities() {
+      const d = currentDesa();
+      document.getElementById("kegiatanDesaLabel").textContent = d.name;
+
+      const listAll = normalizePlannedActivities(d.plannedActivities);
+      const filterBar = document.getElementById("actFilterBar");
+      const container = document.getElementById("plannedActivitiesListContainer");
+
+      const filterDefs = [
+        { key: "Semua", label: `Semua (${listAll.length})` },
+        { key: "Terarah Kuat", label: `Terarah Kuat (${listAll.filter(x => x.statusLabel === "Terarah Kuat").length})` },
+        { key: "Perlu Dipertajam", label: `Perlu Dipertajam (${listAll.filter(x => x.statusLabel === "Perlu Dipertajam").length})` },
+        { key: "Perlu Revisi Klaim", label: `Perlu Revisi Klaim (${listAll.filter(x => x.statusLabel === "Perlu Revisi Klaim").length})` }
+      ];
+
+      filterBar.innerHTML = "";
+      filterDefs.forEach(f => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (activeActivityFilter === f.key ? " active" : "");
+        btn.textContent = f.label;
+        btn.onclick = () => setActFilter(f.key);
+        filterBar.appendChild(btn);
+      });
+
+      const filtered = activeActivityFilter === "Semua"
+        ? listAll
+        : listAll.filter(x => x.statusLabel === activeActivityFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-box">Belum ada rancangan kegiatan untuk <strong>${d.name}</strong> pada filter ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      filtered.forEach(item => {
+        const primObj = DEFAULT_18_SDGS[(item.primarySdgs || 1) - 1];
+        const secObj = item.secondarySdgs ? DEFAULT_18_SDGS[item.secondarySdgs - 1] : null;
+        const badgeCls = item.score >= 75
+          ? "badge badge-ok"
+          : (item.score >= 50 ? "badge badge-warn" : "badge badge-bad");
+
+        const paguText = item.pagu ? ` • Pagu: ${formatRupiah(item.pagu)}` : "";
+
+        const div = document.createElement("div");
+        div.className = "activity-item";
+        div.innerHTML = `
+          <div class="activity-top">
+            <div>
+              <strong>${item.title}</strong>
+              <div class="muted">${d.name}${paguText}</div>
+            </div>
+            <span class="${badgeCls}">${item.score}/100 • ${item.statusLabel}</span>
+          </div>
+          <div style="font-size:0.86rem;margin-bottom:4px;">
+            <strong>SDGs Utama:</strong> ${primObj ? `${primObj.code} — ${primObj.name}` : "-"}
+            ${secObj ? `<span class="muted"> (Pendukung: ${secObj.code})</span>` : ""}
+          </div>
+          ${item.baseline ? `<div class="muted"><strong>Baseline:</strong> ${item.baseline}</div>` : ""}
+          ${item.indicatorTarget ? `<div class="muted"><strong>Target:</strong> ${item.indicatorTarget}</div>` : ""}
+          <div class="activity-actions no-print">
+            <button type="button" class="btn-sm btn-secondary" onclick="editPlannedActivity('${item.id}')">Edit</button>
+            <button type="button" class="btn-sm btn-danger" onclick="deletePlannedActivity('${item.id}')">Hapus</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderChecklist() {
+      const d = currentDesa();
+      const container = document.getElementById("checklistContainer");
+      container.innerHTML = "";
+      const categories = [...new Set(d.checklist.map(i => i.category))];
+
+      categories.forEach(cat => {
+        const catItems = d.checklist.filter(i => i.category === cat);
+        const catChecked = catItems.filter(i => i.checked).length;
+
+        const catEl = document.createElement("div");
+        catEl.className = "category-title";
+        catEl.textContent = `${cat} (${catChecked}/${catItems.length})`;
+        container.appendChild(catEl);
+
+        catItems.forEach(item => {
+          const row = document.createElement("label");
+          row.className = "check-item";
+          row.innerHTML = `
+            <input type="checkbox" ${item.checked ? "checked" : ""} onchange="toggleCheck('${item.id}')" />
+            <div>
+              <div><strong>${item.label}</strong></div>
+              <div class="muted">${item.sub}</div>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      });
+    }
+
+    function badgeClass(status) {
+      if (status === "Sesuai" || status === "Disetujui untuk Ditetapkan") return "badge badge-ok";
+      if (status === "Perlu Penyesuaian" || status === "Perlu Penyesuaian Desa") return "badge badge-warn";
+      if (status === "Tidak Sesuai") return "badge badge-bad";
+      if (status === "Dalam Pemeriksaan") return "badge badge-info";
+      return "badge";
+    }
+
+    function renderBelanja() {
+      const d = currentDesa();
+      const filterBar = document.getElementById("belanjaFilterBar");
+      const container = document.getElementById("belanjaContainer");
+
+      const filterDefs = ["Semua", ...STATUS_OPTIONS];
+      filterBar.innerHTML = "";
+      filterDefs.forEach(fName => {
+        const count = fName === "Semua"
+          ? d.belanja.length
+          : d.belanja.filter(x => x.status === fName).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (activeBelanjaFilter === fName ? " active" : "");
+        btn.textContent = `${fName} (${count})`;
+        btn.onclick = () => setBelanjaFilter(fName);
+        filterBar.appendChild(btn);
+      });
+
+      const filtered = activeBelanjaFilter === "Semua"
+        ? d.belanja
+        : d.belanja.filter(x => x.status === activeBelanjaFilter);
+
+      container.innerHTML = "";
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-box">Tidak ada kriteria pos belanja dengan status "<strong>${activeBelanjaFilter}</strong>".</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "eval-row";
+        div.innerHTML = `
+          <div class="eval-top">
+            <div>
+              <strong>${item.title}</strong>
+              <div class="muted">${item.desc}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span class="${badgeClass(item.status)}">${item.status}</span>
+              <select onchange="setBelanjaStatus('${item.id}', this.value)">
+                ${STATUS_OPTIONS.map(st => `<option value="${st}" ${item.status === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <input type="text" style="width:100%" placeholder="Catatan temuan / pagu / dasar aturan..." value="${item.note.replace(/"/g, "&quot;")}" onchange="setBelanjaNote('${item.id}', this.value)" />
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderRekapSemuaDesa() {
+      const tbody = document.getElementById("rekapSemuaDesaBody");
+      const summaryEl = document.getElementById("rekapKecamatanSummary");
+      const entries = Object.entries(state.desas);
+
+      let countSetuju = 0;
+      let countSesuai = 0;
+      let countPeriksa = 0;
+
+      tbody.innerHTML = "";
+      entries.forEach(([id, desa], idx) => {
+        if (desa.status === "Disetujui untuk Ditetapkan") countSetuju++;
+        else if (desa.status === "Perlu Penyesuaian Desa") countSesuai++;
+        else countPeriksa++;
+
+        const normC = normalizeChecklist(desa.checklist);
+        const doneC = normC.filter(c => c.checked).length;
+        const totalC = normC.length;
+        const pctC = totalC > 0 ? Math.round((doneC / totalC) * 100) : 0;
+
+        const checkedB = Array.isArray(desa.belanja) ? desa.belanja.filter(b => b.status !== "Belum Diperiksa").length : 0;
+        const totalB = Array.isArray(desa.belanja) ? desa.belanja.length : 0;
+
+        const sdgsSum = getSdgsSummary(desa);
+        const sdgsText = sdgsSum.scoredCount > 0
+          ? `${formatScore(sdgsSum.avg)} (${sdgsSum.scoredCount}/18)`
+          : `- (${sdgsSum.filledCount}/18)`;
+
+        const actSum = getActivitiesSummary(desa);
+        const actText = actSum.total > 0
+          ? `${actSum.strong}/${actSum.total} kuat (${formatScore(actSum.avg)})`
+          : "0 kegiatan";
+
+        const totalBel = getTotalKelompokBelanja(desa);
+        const pelanggaran = getPelanggaranBatas(desa);
+
+        const tr = document.createElement("tr");
+        if (id === state.activeId) tr.className = "row-active";
+
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td><strong>${desa.name}</strong> ${id === state.activeId ? `<span class="badge badge-info">Aktif</span>` : ""}</td>
+          <td>${desa.jenis} (${desa.tahun})</td>
+          <td>${doneC}/${totalC} (${pctC}%)</td>
+          <td>${checkedB}/${totalB} diperiksa</td>
+          <td><strong>${sdgsText}</strong></td>
+          <td>${actText}</td>
+          <td>${formatRupiah(totalBel)}</td>
+          <td>${pelanggaran.length > 0 ? `<span class="badge badge-bad">${pelanggaran.length} lewat</span>` : `<span class="muted">Aman</span>`}</td>
+          <td><span class="${badgeClass(desa.status)}">${desa.status}</span></td>
+          <td class="no-print"><button type="button" class="btn-sm btn-primary" onclick="switchDesa('${id}')">Pilih</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      summaryEl.textContent = `Total ${entries.length} desa terdaftar • ${countSetuju} disetujui untuk ditetapkan • ${countSesuai} perlu penyesuaian desa • ${countPeriksa} dalam pemeriksaan.`;
+    }
+
+    function renderDashboard() {
+      const d = currentDesa();
+      document.getElementById("tahunAnggaran").value = d.tahun;
+      document.getElementById("jenisRaperdes").value = d.jenis;
+      document.getElementById("tanggalTerima").value = d.tanggalTerima;
+      document.getElementById("statusEvaluasi").value = d.status;
+      document.getElementById("namaCamat").value = d.namaCamat;
+      document.getElementById("nomorCatatan").value = d.nomorCatatan;
+      document.getElementById("catatanUmum").value = d.catatanUmum;
+      document.getElementById("tindakLanjut").value = d.tindakLanjut;
+
+      const totalC = d.checklist.length;
+      const doneC = d.checklist.filter(x => x.checked).length;
+      const pctC = totalC ? Math.round((doneC / totalC) * 100) : 0;
+
+      document.getElementById("statChecklist").textContent = `${doneC}/${totalC}`;
+      document.getElementById("statChecklistPct").textContent = `${pctC}% checklist terpenuhi`;
+      document.getElementById("barChecklist").style.width = `${pctC}%`;
+
+      const totalB = d.belanja.length;
+      const checkedB = d.belanja.filter(x => x.status !== "Belum Diperiksa").length;
+      const sesuaiB = d.belanja.filter(x => x.status === "Sesuai").length;
+      const adjustB = d.belanja.filter(x => x.status === "Perlu Penyesuaian" || x.status === "Tidak Sesuai").length;
+      const pctB = totalB ? Math.round((checkedB / totalB) * 100) : 0;
+
+      document.getElementById("statBelanja").textContent = `${checkedB}/${totalB}`;
+      document.getElementById("statBelanjaDetail").textContent = `${sesuaiB} sesuai • ${adjustB} perlu koreksi`;
+      document.getElementById("barBelanja").style.width = `${pctB}%`;
+
+      const sdgsSum = getSdgsSummary(d);
+      document.getElementById("statSdgsAvg").textContent = formatScore(sdgsSum.avg);
+      document.getElementById("statSdgsDetail").textContent = `${sdgsSum.filledCount}/${sdgsSum.total} tujuan terisi • ${sdgsSum.terpenuhi} terpenuhi`;
+
+      const actSum = getActivitiesSummary(d);
+      document.getElementById("statKegiatanSummary").textContent = `${actSum.total} kegiatan SDGs (${actSum.strong} kuat) • rata-rata ${formatScore(actSum.avg)}`;
+
+      const totalSim = getTotalKelompokBelanja(d);
+      const pelanggaran = getPelanggaranBatas(d);
+      document.getElementById("statTotalBelanja").textContent = `Total belanja: ${formatRupiah(totalSim)} • ${d.status}`;
+      document.getElementById("statPeringatanBatas").textContent = pelanggaran.length > 0
+        ? `Peringatan: ${pelanggaran.length} kelompok melewati batas`
+        : "Tidak ada kelompok melewati batas";
+    }
+
+    function renderRekap() {
+      const d = currentDesa();
+      const tbody = document.getElementById("rekapTableBody");
+      const doneC = d.checklist.filter(x => x.checked).length;
+      const totalC = d.checklist.length;
+      const prioritasItems = d.checklist.filter(x => x.category === "Kesesuaian Prioritas Permendes 11/2026");
+      const doneP = prioritasItems.filter(x => x.checked).length;
+      const adjList = d.belanja.filter(x => x.status !== "Sesuai" && x.status !== "Belum Diperiksa");
+      const totalSim = getTotalKelompokBelanja(d);
+      const pelanggaran = getPelanggaranBatas(d);
+      const sdgsSum = getSdgsSummary(d);
+      const actSum = getActivitiesSummary(d);
+
+      const simRingkasan = d.kelompokBelanja
+        .map(k => {
+          const pct = totalSim > 0 ? ((Number(k.amount) || 0) / totalSim) * 100 : 0;
+          const hasMax = k.maxPct !== null && k.maxPct !== undefined && k.maxPct !== "" && !Number.isNaN(Number(k.maxPct));
+          const maxLabel = hasMax ? `, batas ${formatPct(k.maxPct)}` : "";
+          return `${k.name}: ${formatRupiah(k.amount)} (${formatPct(pct)}${maxLabel})`;
+        })
+        .join("; ");
+
+      const peringatanTeks = pelanggaran.length > 0
+        ? pelanggaran.map(p => `${p.name} (+${formatPct(p.excess)} dari batas ${formatPct(p.maxPct)})`).join("; ")
+        : "Tidak ada kelompok yang melewati batas";
+
+      const sdgsNotes = sdgsSum.list
+        .filter(x => x.note && x.note.trim() !== "")
+        .map(x => `${x.code}: ${x.note}`)
+        .join("; ");
+
+      const actNotes = actSum.list
+        .map(a => `${a.title} [SDGs ${a.primarySdgs}: ${a.score}/100 - ${a.statusLabel}]`)
+        .join("; ");
+
+      tbody.innerHTML = `
+        <tr>
+          <td><strong>Desa &amp; Rancangan</strong></td>
+          <td>${d.name}, Kec. Sirampog — ${d.jenis} (${d.tahun})</td>
+          <td>Status: ${d.status}</td>
+        </tr>
+        <tr>
+          <td><strong>Checklist Berkas &amp; Prioritas</strong></td>
+          <td>${doneC} dari ${totalC} item dicentang (${doneP}/${prioritasItems.length} prioritas Permendes 11/2026)</td>
+          <td>${doneC === totalC ? "Seluruh item checklist terpenuhi" : "Masih ada item yang belum dicentang"}</td>
+        </tr>
+        <tr>
+          <td><strong>Indikator Capaian 18 SDGs Desa</strong></td>
+          <td>Rata-rata: ${formatScore(sdgsSum.avg)} (${sdgsSum.filledCount}/18 terisi • ${sdgsSum.terpenuhi} terpenuhi)</td>
+          <td>${sdgsNotes || "Belum ada catatan indikator SDGs"}</td>
+        </tr>
+        <tr>
+          <td><strong>Perancang Kegiatan SDGs</strong></td>
+          <td>${actSum.total} kegiatan tercatat (${actSum.strong} terarah kuat • rata-rata ${formatScore(actSum.avg)})</td>
+          <td>${actNotes || "Belum ada rancangan kegiatan SDGs tercatat"}</td>
+        </tr>
+        <tr>
+          <td><strong>Simulasi Kelompok Belanja</strong></td>
+          <td>Total: ${formatRupiah(totalSim)}</td>
+          <td>${simRingkasan}</td>
+        </tr>
+        <tr>
+          <td><strong>Peringatan Batas Persentase</strong></td>
+          <td>${pelanggaran.length > 0 ? `${pelanggaran.length} melewati batas` : "Aman / tidak ada pelanggaran"}</td>
+          <td>${peringatanTeks}</td>
+        </tr>
+        <tr>
+          <td><strong>Kriteria Pos Belanja</strong></td>
+          <td>${adjList.length} poin perlu perhatian/koreksi</td>
+          <td>${adjList.map(i => `${i.title} (${i.status})`).join("; ") || "Belum ada catatan koreksi"}</td>
+        </tr>
+        <tr>
+          <td><strong>Hasil Evaluasi &amp; Tindak Lanjut</strong></td>
+          <td>${d.catatanUmum ? "Tercatat" : "Belum diisi"}</td>
+          <td>${d.tindakLanjut || "-"}</td>
+        </tr>
+      `;
+    }
+
+    function renderAll() {
+      populateActivitySdgsSelects();
+      renderDesaSelect();
+      renderDashboard();
+      renderRekapSemuaDesa();
+      renderPaparan();
+      renderChecklist();
+      renderSimulasi();
+      renderBelanja();
+      renderSdgs();
+      renderPlannedActivities();
+      updateActivityLiveEval();
+      renderRekap();
+    }
+	
+	function printLaporanEvaluasi() {
+	  const d = currentDesa();
+	  const prevTitle = document.title;
+	  document.title = `Evaluasi APBDes - ${d.name} (${d.tahun})`;
+	  window.print();
+	  document.title = prevTitle;
+	}
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "evaluasi-apbdes-sirampog.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.desas) {
+            Object.values(parsed.desas).forEach(d => {
+              d.checklist = normalizeChecklist(d.checklist);
+              d.sdgs = normalizeSdgs(d.sdgs);
+              d.plannedActivities = normalizePlannedActivities(d.plannedActivities);
+            });
+            state = parsed;
+            saveState();
+            renderAll();
+          }
+        } catch (err) {
+          alert("Berkas JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderAll();
+	loadFromGoogleSheet(false);
+  </script>
+</body>
+</html>
